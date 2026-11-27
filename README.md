@@ -113,24 +113,9 @@ Why not a free agent? An earlier planted-problem evaluation ([summary](reports/a
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Z[Daily SMART zips<br/>273M rows, 2018-2019] --> P[Parquet per day and drive model]
-    P --> L[Labels: fails within 30 days<br/>rows after failure dropped]
-    L --> F[Features: raw, normalised,<br/>1/7/30-day changes]
-    F --> W[WEFR ranking: Pearson, Spearman,<br/>RF, XGBoost -> top 30]
-    W --> M[Random Forest per drive model<br/>retrained monthly, threshold from validation]
-    M --> S[Score every drive every day]
-    S --> R[Monthly report + CSV work list<br/>exact backfill against tickets]
-    S --> D[Daily alarms + visual evidence report]
-    D --> G[Code gathers facts<br/>and picks each suggestion]
-    G --> A[One LLM call writes one line per drive<br/>numbers only as citations]
-    A --> C{Checker}
-    C -->|refused, up to 3 drafts| A
-    C -->|accepted| O[Daily report: decision first,<br/>evidence below]
-    C -->|model fails or stays refused| T[Fixed template writes the lines]
-    T --> O
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="Architecture in three lanes with a verification column. 1 Train, monthly: SMART logs, labels, features, WEFR selection, Random Forest. 2 Score and report, daily: fleet scoring, monthly report checked against failure tickets, daily status, visual evidence. 3 Report agent, daily: code gathers facts and picks each suggestion, the LLM writes one line per drive with numbers only as citations, a checker refuses mistakes (up to 3 drafts), the daily report; a fixed template writes the lines if the model fails. Verification: leak-free training and 261 tests; exact backfill, MB1 73 percent precision and 32 percent recall; 236 report numbers recomputed with 0 wrong and 414 of 414 planted mistakes refused." width="100%" />
+</p>
 
 ## Features
 

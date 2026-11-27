@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" width="1240" height="690"><title>Architecture: 1 Train (monthly), 2 Score and report (daily), 3 Report agent (daily), and what each lane has proven</title><defs><marker id="m1F6FEB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F6FEB"/></marker><marker id="m0E8A8C" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E8A8C"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="mCF222E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CF222E"/></marker><marker id="m1A7F37" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1A7F37"/></marker><marker id="m6E7781" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E7781"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F2328" flood-opacity=".12"/></filter></defs><rect width="1240" height="690" rx="16" fill="#FFFFFF"/><rect x="20" y="16" width="960" height="180" rx="14" fill="#EEF4FF"/>
+<rect x="20" y="16" width="6" height="180" rx="3" fill="#1F6FEB"/>
+<rect x="36" y="28" width="86.8" height="26" rx="13" fill="#1F6FEB"/>
+<text x="79.4" y="46" font-size="12.5" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">1 · TRAIN</text>
+<text x="134.8" y="46" font-size="12.5" fill="#424A53" font-weight="500" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >monthly · one model per drive model · only data from before the month</text>
+<rect x="36" y="60" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M36 88 V70 Q36 60 46 60 H194 Q204 60 204 70 V88 Z" fill="#1F6FEB"/>
+<circle cx="52" cy="74" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="52" y="78" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >1</text>
+<text x="68" y="79" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >SMART logs</text>
+<text x="120.0" y="108" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >716 days, 8.7 GB zipped</text>
+<text x="120.0" y="125" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >475K drives, 6 models</text>
+<text x="120.0" y="142" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >streamed to Parquet</text>
+<line x1="48" y1="150" x2="192" y2="150" stroke="#D8DEE4" stroke-width="1"/>
+<text x="120.0" y="164" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >src/load.py</text>
+<rect x="224" y="60" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M224 88 V70 Q224 60 234 60 H382 Q392 60 392 70 V88 Z" fill="#1F6FEB"/>
+<circle cx="240" cy="74" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="240" y="78" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >2</text>
+<text x="256" y="79" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Labels</text>
+<text x="308.0" y="108" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >fails within 30 days = 1</text>
+<text x="308.0" y="125" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >rows after failure dropped</text>
+<text x="308.0" y="142" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >unknown future dropped</text>
+<line x1="236" y1="150" x2="380" y2="150" stroke="#D8DEE4" stroke-width="1"/>
+<text x="308.0" y="164" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >src/label.py</text>
+<path d="M206 122.0 H221" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m1F6FEB)"/>
+<rect x="412" y="60" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M412 88 V70 Q412 60 422 60 H570 Q580 60 580 70 V88 Z" fill="#1F6FEB"/>
+<circle cx="428" cy="74" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="428" y="78" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >3</text>
+<text x="444" y="79" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Features</text>
+<text x="496.0" y="108" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >raw + normalised SMART</text>
+<text x="496.0" y="125" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >1 / 7 / 30-day changes</text>
+<text x="496.0" y="142" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >largest 1-day jump in 7</text>
+<line x1="424" y1="150" x2="568" y2="150" stroke="#D8DEE4" stroke-width="1"/>
+<text x="496.0" y="164" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >src/features.py</text>
+<path d="M394 122.0 H409" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m1F6FEB)"/>
+<rect x="600" y="60" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M600 88 V70 Q600 60 610 60 H758 Q768 60 768 70 V88 Z" fill="#1F6FEB"/>
+<circle cx="616" cy="74" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="616" y="78" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >4</text>
+<text x="632" y="79" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >WEFR selection</text>
+<text x="684.0" y="108" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Pearson, Spearman,</text>
+<text x="684.0" y="125" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >RF and XGBoost ranks</text>
+<text x="684.0" y="142" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >combined → top 30</text>
+<line x1="612" y1="150" x2="756" y2="150" stroke="#D8DEE4" stroke-width="1"/>
+<text x="684.0" y="164" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >src/feature_select.py</text>
+<path d="M582 122.0 H597" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m1F6FEB)"/>
+<rect x="788" y="60" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M788 88 V70 Q788 60 798 60 H946 Q956 60 956 70 V88 Z" fill="#1F6FEB"/>
+<circle cx="804" cy="74" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="804" y="78" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >5</text>
+<text x="820" y="79" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Random Forest</text>
+<text x="872.0" y="108" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >100 trees, depth 13</text>
+<text x="872.0" y="125" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >healthy rows 10 : 1</text>
+<text x="872.0" y="142" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >threshold from validation</text>
+<line x1="800" y1="150" x2="944" y2="150" stroke="#D8DEE4" stroke-width="1"/>
+<text x="872.0" y="164" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >models/&lt;month&gt;/*.joblib</text>
+<path d="M770 122.0 H785" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m1F6FEB)"/>
+<path d="M872.0 172 V204 H10 V314.0 H33" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m1F6FEB)"/>
+<text x="500" y="200" font-size="11.5" fill="#1F6FEB" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >trained model, applied to every drive every day</text>
+<rect x="600" y="33" width="12" height="12" rx="3" fill="#1F6FEB"/>
+<text x="617" y="43" font-size="11.5" fill="#424A53" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >code</text>
+<rect x="658" y="33" width="12" height="12" rx="3" fill="#7C3AED"/>
+<text x="675" y="43" font-size="11.5" fill="#424A53" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >LLM</text>
+<rect x="709" y="33" width="12" height="12" rx="3" fill="#CF222E"/>
+<text x="726" y="43" font-size="11.5" fill="#424A53" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >checker</text>
+<rect x="788" y="33" width="12" height="12" rx="3" fill="#1A7F37"/>
+<text x="805" y="43" font-size="11.5" fill="#424A53" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >output</text>
+<rect x="860" y="33" width="12" height="12" rx="3" fill="#0E8A8C"/>
+<text x="877" y="43" font-size="11.5" fill="#424A53" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >daily pipeline</text>
+<rect x="20" y="212" width="960" height="184" rx="14" fill="#E8F6F6"/>
+<rect x="20" y="212" width="6" height="184" rx="3" fill="#0E8A8C"/>
+<rect x="36" y="224" width="160.6" height="26" rx="13" fill="#0E8A8C"/>
+<text x="116.3" y="242" font-size="12.5" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">2 · SCORE &amp; REPORT</text>
+<text x="208.6" y="242" font-size="12.5" fill="#424A53" font-weight="500" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >daily · every fact time-locked to the report day</text>
+<rect x="36" y="256" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#0E8A8C" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M36 284 V266 Q36 256 46 256 H194 Q204 256 204 266 V284 Z" fill="#0E8A8C"/>
+<circle cx="52" cy="270" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="52" y="274" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >6</text>
+<text x="68" y="275" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Fleet scoring</text>
+<text x="120.0" y="304" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >~400K drives in ~5 min</text>
+<text x="120.0" y="321" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >ALARM and WATCH levels</text>
+<text x="120.0" y="338" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >SHAP top reasons</text>
+<line x1="48" y1="346" x2="192" y2="346" stroke="#D8DEE4" stroke-width="1"/>
+<text x="120.0" y="360" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >run.py · src/score.py</text>
+<rect x="224" y="256" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M224 284 V266 Q224 256 234 256 H382 Q392 256 392 266 V284 Z" fill="#1A7F37"/>
+<circle cx="240" cy="270" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="240" y="274" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >7</text>
+<text x="256" y="275" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Monthly report</text>
+<text x="308.0" y="304" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >work list of flagged drives</text>
+<text x="308.0" y="321" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >every alert checked</text>
+<text x="308.0" y="338" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >against failure tickets</text>
+<line x1="236" y1="346" x2="380" y2="346" stroke="#D8DEE4" stroke-width="1"/>
+<text x="308.0" y="360" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >alerts.csv · report.html</text>
+<rect x="412" y="256" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#0E8A8C" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M412 284 V266 Q412 256 422 256 H570 Q580 256 580 266 V284 Z" fill="#0E8A8C"/>
+<circle cx="428" cy="270" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="428" y="274" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >8</text>
+<text x="444" y="275" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Daily status</text>
+<text x="496.0" y="304" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >new vs ongoing alarms</text>
+<text x="496.0" y="321" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >bad-block pattern</text>
+<text x="496.0" y="338" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >record of similar alarms</text>
+<line x1="424" y1="346" x2="568" y2="346" stroke="#D8DEE4" stroke-width="1"/>
+<text x="496.0" y="360" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >src/daily.py</text>
+<rect x="600" y="256" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#0E8A8C" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M600 284 V266 Q600 256 610 256 H758 Q768 256 768 266 V284 Z" fill="#0E8A8C"/>
+<circle cx="616" cy="270" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="616" y="274" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >9</text>
+<text x="632" y="275" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Visual evidence</text>
+<text x="684.0" y="304" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >vs similar-age drives</text>
+<text x="684.0" y="321" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >vs own history and fleet</text>
+<text x="684.0" y="338" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >trends marked in red</text>
+<line x1="612" y1="346" x2="756" y2="346" stroke="#D8DEE4" stroke-width="1"/>
+<text x="684.0" y="360" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >data.json</text>
+<path d="M206 318.0 H221" fill="none" stroke="#0E8A8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m0E8A8C)"/>
+<path d="M120.0 368 V384 H496.0 V371" fill="none" stroke="#0E8A8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m0E8A8C)"/>
+<text x="308.0" y="380" font-size="11.5" fill="#0E8A8C" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >each day: new alarms</text>
+<path d="M582 318.0 H597" fill="none" stroke="#0E8A8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m0E8A8C)"/>
+<rect x="788" y="262" width="168" height="100" rx="10" fill="none" stroke="#0E8A8C" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="872.0" y="298" font-size="12" fill="#0E8A8C" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >the agent reads</text>
+<text x="872.0" y="316" font-size="12" fill="#0E8A8C" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >this day's evidence</text>
+<text x="872.0" y="334" font-size="12" fill="#0E8A8C" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >and nothing after it</text>
+<path d="M684.0 368 V408 H10 V524.0 H33" fill="none" stroke="#0E8A8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m0E8A8C)"/>
+<rect x="20" y="412" width="960" height="262" rx="14" fill="#F4EFFE"/>
+<rect x="20" y="412" width="6" height="262" rx="3" fill="#7C3AED"/>
+<rect x="36" y="424" width="144.2" height="26" rx="13" fill="#7C3AED"/>
+<text x="108.1" y="442" font-size="12.5" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">3 · REPORT AGENT</text>
+<text x="192.2" y="442" font-size="12.5" fill="#424A53" font-weight="500" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >daily · one model call · code decides, the LLM explains</text>
+<rect x="36" y="462" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M36 490 V472 Q36 462 46 462 H194 Q204 462 204 472 V490 Z" fill="#1F6FEB"/>
+<circle cx="52" cy="476" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="52" y="480" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >10</text>
+<text x="68" y="481" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Facts</text>
+<text x="120.0" y="510" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >day_facts, drive_facts</text>
+<text x="120.0" y="527" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >how_rare, own_history</text>
+<text x="120.0" y="544" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >red_mark, rate_change</text>
+<line x1="48" y1="552" x2="192" y2="552" stroke="#D8DEE4" stroke-width="1"/>
+<text x="120.0" y="566" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >evidence ids e1, e2 …</text>
+<rect x="224" y="462" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M224 490 V472 Q224 462 234 462 H382 Q392 462 392 472 V490 Z" fill="#1F6FEB"/>
+<circle cx="240" cy="476" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="240" y="480" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >11</text>
+<text x="256" y="481" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Suggestion rule</text>
+<text x="308.0" y="510" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >check first: jump, strong</text>
+<text x="308.0" y="527" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >record, a sign others lack</text>
+<text x="308.0" y="544" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >check today · watch · none</text>
+<line x1="236" y1="552" x2="380" y2="552" stroke="#D8DEE4" stroke-width="1"/>
+<text x="308.0" y="566" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >summary.suggest</text>
+<rect x="412" y="462" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M412 490 V472 Q412 462 422 462 H570 Q580 462 580 472 V490 Z" fill="#7C3AED"/>
+<circle cx="428" cy="476" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="428" y="480" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >12</text>
+<text x="444" y="481" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Writer</text>
+<text x="496.0" y="510" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >DeepSeek, one call a day</text>
+<text x="496.0" y="527" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >one line per drive</text>
+<text x="496.0" y="544" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >numbers only as citations</text>
+<line x1="424" y1="552" x2="568" y2="552" stroke="#D8DEE4" stroke-width="1"/>
+<text x="496.0" y="566" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >{e7.typical_high}</text>
+<rect x="600" y="462" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M600 490 V472 Q600 462 610 462 H758 Q768 462 768 472 V490 Z" fill="#CF222E"/>
+<circle cx="616" cy="476" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="616" y="480" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >13</text>
+<text x="632" y="481" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Checker</text>
+<text x="684.0" y="510" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >typed numbers, other drives</text>
+<text x="684.0" y="527" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >cause or probability words</text>
+<text x="684.0" y="544" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >bad dates, repeats, gaps</text>
+<line x1="612" y1="552" x2="756" y2="552" stroke="#D8DEE4" stroke-width="1"/>
+<text x="684.0" y="566" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >summary.check</text>
+<rect x="788" y="462" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.6" filter="url(#sh)"/>
+<path d="M788 490 V472 Q788 462 798 462 H946 Q956 462 956 472 V490 Z" fill="#1A7F37"/>
+<circle cx="804" cy="476" r="9" fill="#FFFFFF" fill-opacity=".25"/>
+<text x="804" y="480" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >14</text>
+<text x="820" y="481" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Daily report</text>
+<text x="872.0" y="510" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >bottom line first</text>
+<text x="872.0" y="527" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >drives to check, why</text>
+<text x="872.0" y="544" font-size="11.8" fill="#24292F" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >evidence below</text>
+<line x1="800" y1="552" x2="944" y2="552" stroke="#D8DEE4" stroke-width="1"/>
+<text x="872.0" y="566" font-size="10.5" fill="#57606A" font-weight="500" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" >report.html</text>
+<path d="M206 524.0 H221" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m7C3AED)"/>
+<path d="M394 524.0 H409" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m7C3AED)"/>
+<path d="M582 524.0 H597" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m7C3AED)"/>
+<path d="M770 524.0 H785" fill="none" stroke="#1A7F37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#m1A7F37)"/>
+<path d="M640 462 C640 436 540 436 540 459" fill="none" stroke="#CF222E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mCF222E)"/>
+<text x="654" y="448" font-size="11.5" fill="#CF222E" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >refused: problems sent back · max 3 drafts</text>
+<rect x="600" y="604" width="168" height="50" rx="10" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="684.0" y="625" font-size="13" fill="#24292F" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Fixed template</text>
+<text x="684.0" y="642" font-size="11.5" fill="#57606A" font-weight="400" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >writes the lines instead</text>
+<path d="M684.0 574 V601" fill="none" stroke="#6E7781" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#m6E7781)"/>
+<text x="692.0" y="594" font-size="11" fill="#6E7781" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >model fails or stays refused</text>
+<path d="M768 629 H872.0 V577" fill="none" stroke="#6E7781" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#m6E7781)"/>
+<rect x="36" y="604" width="356" height="50" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="50" y="625" font-size="11.5" fill="#24292F" font-weight="600" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >The LLM never chooses a suggestion and never types a number:</text>
+<text x="50" y="642" font-size="11.5" fill="#424A53" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >code fills every citation, so every number comes from the data.</text>
+<rect x="1000" y="16" width="224" height="658" rx="14" fill="#0D1B2A"/>
+<text x="1018" y="38" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="1.2">VERIFICATION</text>
+<text x="1018" y="55" font-size="11.5" fill="#8FA3B8" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >what each lane has proven</text>
+<rect x="1012" y="66" width="200" height="106" rx="10" fill="#13263D" stroke="#1F6FEB" stroke-width="1.4"/>
+<rect x="1012" y="66" width="5" height="106" rx="2.5" fill="#1F6FEB"/>
+<text x="1028" y="88" font-size="10" fill="#9DB3CC" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">LEAK-FREE TRAINING</text>
+<circle cx="1194" cy="84" r="9" fill="#2DA44E"/>
+<path d="M1190 84 l3 3 l6 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1028" y="118" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >261 tests</text>
+<text x="1028" y="138" font-size="11" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >time-based splits,</text>
+<text x="1028" y="153" font-size="11" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >30-day purge gaps</text>
+<path d="M980 122.0 H1010" stroke="#1F6FEB" stroke-width="1.6" stroke-dasharray="2 4" fill="none"/>
+<rect x="1012" y="262" width="200" height="106" rx="10" fill="#13263D" stroke="#0E8A8C" stroke-width="1.4"/>
+<rect x="1012" y="262" width="5" height="106" rx="2.5" fill="#0E8A8C"/>
+<text x="1028" y="284" font-size="10" fill="#9DB3CC" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">EXACT BACKFILL · MB1</text>
+<circle cx="1194" cy="280" r="9" fill="#2DA44E"/>
+<path d="M1190 280 l3 3 l6 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1028" y="314" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >73% / 32%</text>
+<text x="1028" y="334" font-size="11" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >precision / recall</text>
+<text x="1028" y="349" font-size="11" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >paper 75 / 34 · lead ~1 day</text>
+<path d="M980 318.0 H1010" stroke="#0E8A8C" stroke-width="1.6" stroke-dasharray="2 4" fill="none"/>
+<rect x="1012" y="468" width="200" height="106" rx="10" fill="#13263D" stroke="#7C3AED" stroke-width="1.4"/>
+<rect x="1012" y="468" width="5" height="106" rx="2.5" fill="#7C3AED"/>
+<text x="1028" y="490" font-size="10" fill="#9DB3CC" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">REPORT CHECKS · 24 DAYS</text>
+<circle cx="1194" cy="486" r="9" fill="#2DA44E"/>
+<path d="M1190 486 l3 3 l6 -6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1028" y="520" font-size="24" fill="#FFFFFF" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >0 wrong</text>
+<text x="1028" y="540" font-size="11" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >of 236 numbers recomputed</text>
+<text x="1028" y="555" font-size="11" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >414 / 414 planted errors refused</text>
+<path d="M980 524.0 H1010" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="2 4" fill="none"/>
+<text x="1018" y="612" font-size="10" fill="#F0B72F" font-weight="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing=".8">NOT MEASURED YET</text>
+<text x="1018" y="632" font-size="11.5" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >usefulness to engineers:</text>
+<text x="1018" y="648" font-size="11.5" fill="#C9D4E0" font-weight="400" text-anchor="start" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >needs a pilot with real users</text></svg>
