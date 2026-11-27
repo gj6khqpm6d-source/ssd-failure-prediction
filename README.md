@@ -1,10 +1,10 @@
 <div align="center">
 
-<h1>SSD Failure Prediction</h1>
+<h1>LLM-Based SSD Failure Alert Assistant</h1>
 
 <h3>From 273M daily SMART logs to a one-page daily decision — with every number checked.</h3>
 
-<p>A reproduction of Alibaba's DSN'21 (WEFR) SSD failure prediction on 475K data-center drives, extended with lead-time analysis, SHAP failure-mode discovery, a one-command fleet pipeline, and a guarded LLM agent that writes the daily alarm report.</p>
+<p>An assistant that turns daily failure predictions for 475K data-center SSDs into a one-page alert report for reliability engineers: code decides which drives to check, an LLM explains why, and a checker makes sure every number is true. It is built on a reproduction of Alibaba's DSN'21 (WEFR) SSD failure prediction, with lead-time analysis, SHAP failure-mode discovery and a one-command fleet pipeline.</p>
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
