@@ -23,7 +23,7 @@
 <p align="center">
   <img src="reports/final_sample/report_head_2019-11-13.png" alt="Daily report head for drive model MB1 on 13 Nov 2019: bottom line, drives to check first with their warning sign, drives to check today, no action, caveats" width="960" />
   <br />
-  <sub>The daily report for 13 Nov 2019 (<a href="reports/final_sample/MB1_2019-11-13_daily_report.html">full report</a>): decision first, the charts and tables behind it below.</sub>
+  <sub>The daily report for 13 Nov 2019 (<a href="https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/final_sample/MB1_2019-11-13_daily_report.html">open the full report</a>): decision first, the charts and tables behind it below.</sub>
 </p>
 
 ## Why this project
@@ -37,6 +37,22 @@ That makes three separate problems:
 - **Decision support** — turn a fleet of scores into a page an engineer can act on in a minute, where an LLM may write the words but can never invent a number.
 
 The project does not use NAND die / block / wafer test data, does not claim a 30-day early warning (the data gives about one day), and does not claim the agent is useful to engineers until a pilot measures it. Those boundaries are stated wherever a result is reported.
+
+## Background in 60 seconds
+
+| Term | Meaning here |
+|---|---|
+| **SSD, NAND** | A solid-state drive stores data in NAND flash memory, organised in blocks that wear out with writing |
+| **MLC / TLC** | NAND storing 2 / 3 bits per cell; TLC packs more data but tolerates fewer write cycles |
+| **SMART** | Counters every drive reports about itself each day: reallocated sectors, bad blocks, erase and program failures, wear, temperature, CRC errors, total writes |
+| **Bad blocks** | NAND blocks the drive has retired; a sudden jump in this counter is the strongest warning sign in this data |
+| **Drive model** | One of 6 anonymised SSD models from 3 vendors (MA1, MA2, MB1, MB2, MC1, MC2); each reports SMART differently, so each gets its own model |
+| **Label** | A drive-day is positive if the drive fails within the next 30 days |
+| **Precision / recall** | Of the drives alarmed, the share that really failed / of the drives that failed, the share alarmed beforehand |
+| **Drive-month** | One drive in one test month; a drive failing early in a month can count in two months, so results are also given per unique drive |
+| **Lead time** | Days between the first alarm and the failure: how early the warning comes |
+| **WEFR** | The paper's feature selection: rank features with four methods and combine the ranks |
+| **SHAP** | Per-drive explanation of which features pushed the model's score up |
 
 ## Results
 
@@ -100,6 +116,27 @@ The system should:
 The tree model scores drives. Code gathers every fact, picks each drive's suggestion (*check first*, *check today*, *watch*, *no action*) and fills in every number. The LLM writes one line per drive saying what sets it apart — the part fixed templates do worst.
 
 > **The tree model predicts, code decides, the LLM explains, a checker blocks mistakes.**
+
+What that looks like for drive 7622 on 13 Nov 2019 (a real DeepSeek run):
+
+```text
+Facts (code)       e41 = how_rare(drive 7622, erase fails)    value 1032, typical_high 0
+                   e31 = rate_change(drive 7622, bad blocks)  break_day 2019-10-16
+
+LLM writes         Erase fail (total) at {e41.value} against a typical high of {e41.typical_high},
+                   and its bad-block rate rose on {e31.break_day}.
+
+Engineer reads     Erase fail (total) at 1,032 against a typical high of 0,
+                   and its bad-block rate rose on 2019-10-16.
+```
+
+The LLM chose the words; every number came from code. Real drafts from earlier runs that the checker now refuses:
+
+| Draft line (shortened) | Checker |
+|---|---|
+| "…the bad-block rate stepped up from 2019-10-16, before the erase-fail mark on `{e42.now_day}`" | refused: an order claim cites today's date, on which nothing changed |
+| "Also the report marks CRC errors, wear and writes in red." | refused: start with the warning sign itself, not with "also" |
+| "Check first because 65 of 66 similar alarms failed…" | refused: do not restate the suggestion; give the facts |
 
 Why not a free agent? An earlier planted-problem evaluation ([summary](reports/agent_eval/summary.md)) showed one model call after fixed lookups matched a well-designed template (82% vs 84%), while a free tool-choosing agent scored lower (68%) at twice the cost.
 
@@ -208,11 +245,21 @@ reports/                       Results, figures, readout, interview guide, sampl
 - [Project plan](reports/project_plan.md) — problem, approach, timeline, risks.
 - [Technical readout](reports/readout.md) — write-up, recommendations, CV bullet, 2-minute interview story.
 - [Explanation for engineers](reports/explain_to_engineers.md) — the method in plain words.
-- [Example monthly report](reports/monthly/2019-11/report.html) and [example daily report](reports/final_sample/MB1_2019-11-13_daily_report.html).
+- Example reports, opened as web pages: [daily report, 13 Nov 2019](https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/final_sample/MB1_2019-11-13_daily_report.html) · [monthly report, Nov 2019](https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/monthly/2019-11/report.html) · [alarm evidence report](https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/alarm_reports/MB1_2019-11/report.html).
 
 ## Data and license
 
-Data: Alibaba SSD SMART logs (Tianchi dataset 95044, DSN'21), licence CC BY-NC-SA. No data, trained models or API keys are in this repository; [data/README.md](data/README.md) explains the download. References: [CLAUDE.md](CLAUDE.md#references).
+Data: Alibaba SSD SMART logs (Tianchi dataset 95044, DSN'21), licence CC BY-NC-SA. No data, trained models or API keys are in this repository; [data/README.md](data/README.md) explains the download. If you use the data, cite the DSN'21 paper below.
+
+## References
+
+- F. Xu et al., "General Feature Selection for Failure Prediction in Large-scale SSD Deployment", IEEE/IFIP DSN 2021 — the WEFR paper reproduced here. Dataset and field definitions: [alibaba-edu/dcbrain · ssd_smart_logs](https://github.com/alibaba-edu/dcbrain/tree/master/ssd_smart_logs); download: [Tianchi dataset 95044](https://tianchi.aliyun.com/dataset/dataDetail?dataId=95044).
+- Alibaba SSD snapshot dataset (FAST'21; same drive IDs, adds rack and application): [alibaba-edu/dcbrain · ssd_open_data](https://github.com/alibaba-edu/dcbrain/tree/master/ssd_open_data).
+- NVMe SSD failure study, USENIX ATC'22 (snapshot data; context only): [paper](https://www.usenix.net/system/files/atc22-lu.pdf).
+- MVTRF, USENIX FAST'23 (Random Forest for SSD failure prediction): [presentation](https://www.usenix.org/conference/fast23/presentation/zhang).
+- FailureMiner, USENIX FAST'26: [slides](https://www.usenix.org/system/files/fast26_slides_wang-shuyang.pdf).
+- Solidigm and Alibaba, SSD failure prediction: [IEEE Xplore 9779284](https://ieeexplore.ieee.org/document/9779284).
+- Early-life NAND endurance prediction with gradient boosting, IEEE Access 2021: [doi:10.1109/ACCESS.2021.3124604](https://doi.org/10.1109/ACCESS.2021.3124604).
 
 ## Current scope
 
