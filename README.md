@@ -21,9 +21,9 @@
 ---
 
 <p align="center">
-  <img src="reports/final_sample/report_head_2019-11-13.png" alt="Daily report head for drive model MB1 on 13 Nov 2019: bottom line, drives to check first with their warning sign, drives to check today, no action, caveats" width="960" />
+  <img src="reports/final_sample/report_head_2019-11-13.png" alt="Daily report for drive model MB1 on 13 Nov 2019: document header, summary fields, and the action list with priorities P1 and P2, reasons, evidence and model scores" width="960" />
   <br />
-  <sub>The daily report for 13 Nov 2019 (<a href="https://raw.githack.com/gj6khqpm6d-source/ssd-failure-prediction/main/reports/final_sample/MB1_2019-11-13_daily_report.html">open the full report</a>): decision first, the charts and tables behind it below.</sub>
+  <sub>The daily report for 13 Nov 2019 (<a href="https://raw.githack.com/gj6khqpm6d-source/ssd-failure-prediction/main/reports/final_sample/MB1_2019-11-13_daily_report.html">open the full report</a>): document header, summary and action list first; the tables and charts behind them follow.</sub>
 </p>
 
 ## Why this project

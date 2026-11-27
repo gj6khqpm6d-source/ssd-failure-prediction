@@ -18,6 +18,24 @@ svg{width:100%;display:block}svg:not(.av) text{fill:var(--ink2);font-size:10.5px
 .adv td .m{margin-top:2px;font-weight:400;color:var(--ink2);font-size:12px;max-width:220px}
 .add{border-left:3px solid var(--s1);padding-left:12px;margin-top:14px}.add>h4{font-size:13.5px}.add .ch{margin-top:10px}.add .av{margin:10px 0;max-width:900px}.avs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:0 20px}.av .pt{cursor:pointer}.av .pt:hover{stroke:var(--ink);stroke-width:2;opacity:1}.vals{max-height:260px;overflow:auto}.card>.add{margin-top:0}
 .ch>div{border-left:3px solid transparent;padding-left:7px}.ch>.abn{border-left-color:var(--up)}.abn>h4{color:var(--up)}.why{font-size:11.5px;line-height:1.35;color:var(--ink);margin-top:2px}
+body.eng{background:#fff;color:#111;font:13px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.eng{--bg:#fff;--card:#fff;--ink:#111;--ink2:#555;--line:#c9c9c9;--band:#e6e6e6;--norm:#d4d4d4;--in:#8a8a8a;--mid:#bdbdbd;--s1:#1f4e79;--up:#b3261e;--mute:#9a9a9a}
+.eng main{max-width:1120px;padding:28px 28px 60px}
+.eng .card{border-radius:0;border:1px solid var(--line);box-shadow:none;padding:12px 14px}
+.eng h2{font-size:14px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #111;text-transform:uppercase;letter-spacing:.4px}
+.eng .dochead{border-top:3px solid #111;border-bottom:1.5px solid #111;padding:10px 0 12px;margin-bottom:6px}
+.eng .dochead .kind{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#555}
+.eng .dochead h1{font-size:20px;margin:2px 0 10px}
+.eng table.meta{font-size:12.5px}.eng table.meta th,.eng table.meta td{border:1px solid var(--line);padding:4px 8px}.eng table.meta th{background:#f2f2f2;color:#333;font-weight:600;width:130px;white-space:nowrap}
+.eng table.fields th{width:120px;vertical-align:top;color:#333;font-weight:600;background:#f2f2f2}.eng table.fields th,.eng table.fields td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+.eng table.fields tr:first-child td{font-size:13.5px}
+.eng table.actions th{background:#f2f2f2;color:#333;font-weight:600;border:1px solid var(--line);font-size:12px}.eng table.actions td{border:1px solid var(--line);vertical-align:top;padding:5px 8px}
+.eng table.actions td.n{text-align:right;white-space:nowrap}.eng table.actions td:nth-child(4){white-space:nowrap}.eng table.actions td.m{font-size:12px;color:#444;max-width:240px}
+.eng .pr{display:inline-block;min-width:28px;text-align:center;font-weight:700;font-size:11.5px;padding:1px 4px;border:1px solid}
+.eng .pr.p1{color:#fff;background:#b3261e;border-color:#b3261e}.eng .pr.p2{color:#8a4b00;background:#fff4e0;border-color:#d08a1a}.eng .pr.p3{color:#333;border-color:#999}.eng .pr.p4{color:#777;border-color:#ccc}
+.eng tr.p4 td{color:#666}
+.eng .cap{font-size:11.5px;color:#555;margin:5px 0 0}
+.eng .say,.eng .add,.eng .adv{border-left-width:2px}.eng .ch>.abn{border-left:2px solid var(--up)}
 @media(max-width:760px){.drv{grid-template-columns:minmax(0,1fr)}}@media print{.card{break-inside:avoid}}
 </style></head><body><main id="app"></main><script type="application/json" id="d">__DATA__</script><script>(()=>{
 const D=JSON.parse(document.getElementById('d').textContent),R=D.drives,A=document.getElementById('app');
@@ -64,24 +82,21 @@ const head=nj===R.length?`${R.length} new alarm${R.length>1?'s':''}, all with a 
 const GT=el('table','',row('th',['Group','Drives','Earlier alarms like this that failed','Time to failure','Outside the normal interval']),...G.map(([n,q])=>el('tr','',el('td','',el('b','',n)),el('td','',`${q.length}: `+list(q.map(d=>d.disk_id))),el('td','',n==='New jump on old damage'?`no separate record (all jumps: ${rt(D.jump_record)})`:n==='New jump, clean before'?`${rt(D.jump_record)} (all jumps)`:[...new Set(q.map(d=>rt(d.similar)))].join(' / ')),el('td','',n==='New jump, clean before'&&L?`median ${L.median} day${L.median===1?'':'s'}, ${pc(L.within_1)} within 1`:'–'),el('td','',sums(q)))));
 function advice(){const S=D.summary;if(!S)return null;const by=S.by==='template'?'fixed sentences (no model)':S.by==='fallback'?'fixed sentences, because the model’s draft failed or did not pass the checks':'one model call';return el('div','adv',el('div','scroll',el('table','',row('th',['Drive','Suggestion','Why']),...S.drives.map(x=>el('tr','',el('td','',el('b','',String(x.drive))),el('td',x.action==='check_first'?'a1':x.action==='check_today'?'a2':x.action==='no_action'?'a3':'',x.label,x.rule?el('div','m',x.rule):null),el('td','',x.why))))),el('div','m',`Written by ${by} from this report's facts; every number is inserted and checked by code. Suggestions come from a fixed code rule; the text explains them. Order: suggestion, then score. The engineer decides.`))}
 let K=0;const hn=t=>`${++K}. ${t}`;const line=(a,b)=>b?el('div','ln',el('b','',a),el('span','',b)):null;
-if(D.summary){const S=D.summary,by=k=>S.drives.filter(x=>x.action===k),CF=by('check_first'),CT=by('check_today'),WA=by('watch'),NA=by('no_action'),pl=(n,a,b)=>n===1?a:b;
+if(D.summary){document.body.classList.add('eng');const S=D.summary,by=k=>S.drives.filter(x=>x.action===k),CF=by('check_first'),CT=by('check_today'),pl=(n,a,b)=>n===1?a:b;
  const tk=D.ongoing.filter(o=>o.ticket),wr=D.ongoing.filter(o=>!o.ticket&&o.bad_then!=null&&o.bad_now>o.bad_then),nj=CF.length+CT.length;
- const bottom=nj?`${nj} ${pl(nj,'drive shows','drives show')} a fresh bad-block change. In the past ${rt(D.jump_record)} alarms like this failed${L?`, ${pc(L.within_1)} of them within a day`:''}, so ${pl(nj,'it needs','all '+nj+' need')} attention today.`+(CF.length?` Start with ${pl(CF.length,'the one','the '+CF.length)} below: ${pl(CF.length,'it has','each has')} a second warning sign besides the jump.`:' None has a second warning sign besides the jump.'):`No new alarm today has a fresh bad-block change with a strong record (without one, ${rt(D.other_record)} earlier alarms failed).`;
- const lines=q=>el('table','todo',...q.map(x=>el('tr','',el('td','',el('b','',String(x.drive))),el('td','',x.why))));
- const blk=(cls,title,body)=>el('div','blk '+cls,el('h4','',title),body);
+ const bottom=nj?`${nj} ${pl(nj,'drive shows','drives show')} a fresh bad-block change. In the past ${rt(D.jump_record)} alarms like this failed${L?`, ${pc(L.within_1)} of them within a day`:''}, so ${pl(nj,'it needs','all '+nj+' need')} attention today.`+(CF.length?` Start with ${pl(CF.length,'the one','the '+CF.length)} marked P1: ${pl(CF.length,'it has','each has')} a second warning sign besides the jump.`:' None has a second warning sign besides the jump.'):`No new alarm today has a fresh bad-block change with a strong record (without one, ${rt(D.other_record)} earlier alarms failed).`;
  const also=tk.length||wr.length?[tk.length?`${list(tk.map(o=>o.disk_id))}: ${pl(tk.length,'an older alarm','older alarms')} with a failure ticket today`:null,wr.length?`${list(wr.map(o=>o.disk_id))}: more bad blocks than a week ago`:null].filter(Boolean).join('; ')+` (of ${D.ongoing.length} older open alarms).`:`None of the ${D.ongoing.length} older open alarms got worse or got a failure ticket.`;
- const cav=[D.gaps.length?`no logs on ${D.gaps.length} of the last 7 days`:null,D.coverage<.9?`only ${pc(D.coverage)} of the usual drives logged`:null,gone.length?`no ${gone.join(', ')} value today (trend charts use earlier days)`:null,`model trained on data that ended ${T.age_days} days ago`].filter(Boolean).join(' · ');
- A.append(el('h1','',`${D.model} · ${D.day} — ${R.length} new alarm${R.length>1?'s':''}`),
- el('div','card sum rep',el('h4','','Bottom line'),el('p','bl',bottom),
-  CF.length?blk('a1',`Check first — a second warning sign (${CF.length})`,lines(CF)):null,
-  CT.length?blk('a2',`Check today — the jump only (${CT.length})`,el('div','',el('b','',CT.map(x=>x.drive).join('   ')),el('div','m',CF.length?'Nothing sets these apart from today’s other jump drives; most share the same high wear.':'Nothing beyond the block counters sets them apart.'))):null,
-  WA.length?blk('',`Watch tomorrow (${WA.length})`,lines(WA)):null,
-  NA.length?blk('a3',`No action (${NA.length})`,lines(NA)):null,
-  (tk.length||wr.length)?blk('a1','Older alarms',el('div','',also)):el('div','ln',el('b','','Also'),el('span','',also)),
-  el('div','ln',el('b','','Caveats'),el('span','',cav)),
-  D.notes_by==='agent'?el('div','ln',el('b','','Agent note'),el('span','',D.notes.main.join(' '))):null,
-  el('div','m',`Suggestions come from a fixed rule in code; the one-line reasons are written by ${S.by==='template'?'fixed sentences (no model)':S.by==='fallback'?'fixed sentences, because the model’s draft failed or did not pass the checks':'one model call'}, and every number in them is inserted and checked by code. The engineer decides. The score is not a failure probability.`)),
- el('h2','ev','Evidence'),el('div','m','The tables and charts behind the suggestions above.'));}
+ const cav=[D.gaps.length?`No logs on ${D.gaps.length} of the last 7 days.`:null,D.coverage<.9?`Only ${pc(D.coverage)} of the usual drives logged.`:null,gone.length?`No ${gone.join(', ')} value today (trend charts use earlier days).`:null,`Training data ended ${T.age_days} days ago.`].filter(Boolean).join(' ');
+ const PR={check_first:['P1','Check first','p1'],check_today:['P2','Check today','p2'],watch:['P3','Watch tomorrow','p3'],no_action:['–','No action','p4']},sc=Object.fromEntries(R.map(d=>[d.disk_id,d.score]));
+ const writer=S.by==='template'?'Fixed sentences (no model)':S.by==='fallback'?'Fixed sentences (the model draft was refused)':'One LLM call; every number inserted and checked by code';
+ const meta=[['Drive model',D.model],['Report date',D.day],['Data cut-off',`SMART logs up to ${D.day}; nothing later is used`],['Prediction model',`Random Forest, threshold ${D.threshold}`],['Alarms',`${R.length} new · ${D.ongoing.length} older still open`],['Text written by',writer],['Status','Draft for engineer review'],['Report ID',`${D.model}-${D.day.replaceAll('-','')}-D`]];
+ const mt=el('table','meta');for(let i=0;i<meta.length;i+=2)mt.append(el('tr','',el('th','',meta[i][0]),el('td','',meta[i][1]),el('th','',meta[i+1][0]),el('td','',meta[i+1][1])));
+ A.append(el('div','dochead',el('div','kind','Daily failure-alarm report'),el('h1','',`${D.model} SSD fleet — ${D.day}`),mt));
+ const fields=[['Summary',bottom],['Basis',`${rt(D.jump_record)} earlier alarms with a new bad-block jump failed${L?`, ${pc(L.within_1)} of them within a day`:''}; without a jump, ${rt(D.other_record)}.`],['Older alarms',also],['Data quality',cav],D.notes_by==='agent'?['Agent note',D.notes.main.join(' ')]:null].filter(Boolean);
+ A.append(el('h2','',hn('Summary')),el('table','fields',...fields.map(([k,v])=>el('tr','',el('th','',k),el('td','',v)))));
+ const act=el('table','actions',el('tr','',...['#','Priority','Drive','Action','Reason (rule)','Evidence','Score'].map(x=>el('th','',x))));
+ S.drives.forEach((x,i)=>{const p=PR[x.action];act.append(el('tr',p[2],el('td','n',String(i+1)),el('td','',el('span','pr '+p[2],p[0])),el('td','',el('b','',String(x.drive))),el('td','',p[1]),el('td','m',x.action==='check_first'?'Jump, strong record, own warning sign':x.action==='check_today'?(x.rule.includes('shared')?'Jump, strong record; its signs are shared by most jump drives':'Jump, strong record; nothing else marked'):x.rule),el('td',x.why?'':'m',x.why||'No sign sets it apart from the other jump drives'),el('td','n',sc[x.drive]!=null?sc[x.drive].toFixed(2):'–')))});
+ A.append(el('h2','',hn('Action list')),el('div','scroll',act),el('div','cap',`Table 1 — Suggested actions, by priority and then model score. Priorities come from a fixed rule in code (src/agent/summary.py); evidence lines: ${writer.toLowerCase()}. The engineer decides; the score is not a failure probability.`));}
 else{A.append(el('h1','',`${D.model}, ${D.day}: ${head}`),el('div','m','Failure evidence known on this day. The engineer decides; the score is not a failure probability.'),
  el('div','card sum',el('div','scroll',GT),el('div','lns',
  line('Stands out',odd(most).length<2?'No drive has more than one signal outside the normal interval.':tied.length>3?`${tied.length} drives have ${odd(most).length} signals outside the normal interval.`:tied.map(d=>`${d.disk_id} (${odd(d).join(', ')})`).join('; ')),
