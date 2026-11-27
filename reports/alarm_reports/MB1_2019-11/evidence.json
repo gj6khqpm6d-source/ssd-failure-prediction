@@ -1,0 +1,315 @@
+{
+ "model": "MB1",
+ "month": "2019-11",
+ "as_of": "2019-11-30",
+ "facts": {
+  "as_of": {
+   "text": "2019-11-30",
+   "source": "report date",
+   "required": false,
+   "later": false
+  },
+  "drives_scored": {
+   "text": "41,124",
+   "source": "reports/monthly/2019-11/summary.json",
+   "required": true,
+   "later": false
+  },
+  "alarms": {
+   "text": "105",
+   "source": "reports/monthly/2019-11/alerts.csv",
+   "required": true,
+   "later": false
+  },
+  "alarms_new": {
+   "text": "83",
+   "source": "reports/monthly/2019-11/alerts.csv compared with 2019-09, 2019-10",
+   "required": true,
+   "later": false
+  },
+  "alarms_continuing": {
+   "text": "22",
+   "source": "reports/monthly/2019-11/alerts.csv compared with 2019-09, 2019-10",
+   "required": true,
+   "later": false
+  },
+  "alarms_first_day": {
+   "text": "25",
+   "source": "reports/monthly/2019-11/alerts.csv",
+   "required": true,
+   "later": false
+  },
+  "watch": {
+   "text": "287",
+   "source": "reports/monthly/2019-11/summary.json",
+   "required": false,
+   "later": false
+  },
+  "ticketed": {
+   "text": "69",
+   "source": "data/interim/failures.parquet (tickets up to the report date)",
+   "required": true,
+   "later": false
+  },
+  "missing_days": {
+   "text": "4 (2019-11-09, 2019-11-10, 2019-11-11, 2019-11-12)",
+   "source": "data/interim/smart",
+   "required": true,
+   "later": false
+  },
+  "gap_fill": {
+   "text": "5",
+   "source": "configs/default.yaml clean.max_gap_fill_days",
+   "required": false,
+   "later": false
+  },
+  "jump_now": {
+   "text": "71",
+   "source": "SMART data (src/evidence.py block_pattern)",
+   "required": true,
+   "later": false
+  },
+  "jump_judged": {
+   "text": "87 of 90 (97%)",
+   "source": "SMART data + failure tickets",
+   "required": true,
+   "later": false
+  },
+  "flat_now": {
+   "text": "28",
+   "source": "SMART data (src/evidence.py block_pattern)",
+   "required": true,
+   "later": false
+  },
+  "flat_judged": {
+   "text": "0 of 24 (0%)",
+   "source": "SMART data + failure tickets",
+   "required": true,
+   "later": false
+  },
+  "key_factors": {
+   "text": "New jump in block counters (strong); Drive age (moderate); Wear counter (moderate); Temperature (moderate)",
+   "source": "judged earlier alarms (src/collect.py separation)",
+   "required": true,
+   "later": false
+  },
+  "judged_n": {
+   "text": "121",
+   "source": "alarms at least the label horizon old on the report date",
+   "required": true,
+   "later": false
+  },
+  "factors_tested": {
+   "text": "9",
+   "source": "configs/factors.yaml",
+   "required": true,
+   "later": false
+  },
+  "train_period": {
+   "text": "2018-01-01 to 2019-04-27 (end not included)",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "valid_period": {
+   "text": "2019-05-27 to 2019-10-02 (end not included)",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "train_rows": {
+   "text": "362,351 rows, 32,941 positive",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "algorithm": {
+   "text": "random forest",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "n_features": {
+   "text": "30",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "model_age_days": {
+   "text": "188",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "threshold": {
+   "text": "0.503",
+   "source": "models/2019-11/MB1.joblib",
+   "required": true,
+   "later": false
+  },
+  "horizon": {
+   "text": "30 days",
+   "source": "configs/default.yaml label.horizon_days",
+   "required": true,
+   "later": false
+  },
+  "valid_precision": {
+   "text": "83%",
+   "source": "models/2019-11/MB1.joblib (sampled)",
+   "required": true,
+   "later": false
+  },
+  "valid_recall": {
+   "text": "51%",
+   "source": "models/2019-11/MB1.joblib (sampled)",
+   "required": false,
+   "later": false
+  },
+  "downsampling": {
+   "text": "10:1",
+   "source": "configs/default.yaml train",
+   "required": true,
+   "later": false
+  },
+  "score_range": {
+   "text": "0.50 to 0.98, median 0.81",
+   "source": "scores recomputed on alarm days",
+   "required": true,
+   "later": false
+  },
+  "shap_base": {
+   "text": "0.091",
+   "source": "SHAP base value",
+   "required": false,
+   "later": false
+  },
+  "alarms_open": {
+   "text": "36",
+   "source": "alerts.csv minus drives already ticketed by the report date",
+   "required": true,
+   "later": false
+  },
+  "open_changed_n": {
+   "text": "9",
+   "source": "reports/monthly/2019-11/alerts.csv + SMART data",
+   "required": true,
+   "later": false
+  },
+  "open_flat_n": {
+   "text": "27",
+   "source": "reports/monthly/2019-11/alerts.csv + SMART data",
+   "required": true,
+   "later": false
+  },
+  "record": {
+   "text": "91 of 121 (75%)",
+   "source": "alarms judged by the report date",
+   "required": true,
+   "later": false
+  },
+  "pending": {
+   "text": "105",
+   "source": "alarms younger than the label horizon",
+   "required": true,
+   "later": false
+  },
+  "checks_failed": {
+   "text": "1",
+   "source": "src/collect.py",
+   "required": true,
+   "later": false
+  },
+  "later_precision": {
+   "text": "74 of 105 (70%)",
+   "source": "reports/monthly/2019-11/summary.json backfill",
+   "required": false,
+   "later": true
+  },
+  "later_recall": {
+   "text": "74 of 222 (33%)",
+   "source": "reports/monthly/2019-11/summary.json backfill",
+   "required": false,
+   "later": true
+  }
+ },
+ "tables": {
+  "chart_alarms": {
+   "md": "![Alarms per day by block-counter pattern](charts/alarms.png)",
+   "source": "reports/monthly/2019-11/alerts.csv + SMART data",
+   "required": true,
+   "later": false
+  },
+  "patterns": {
+   "md": "| Block-counter pattern on the alarm day | Alarms in 2019-11 | Earlier judged alarms followed by failure within 30 days |\n|---|---|---|\n| Block counters changed since the previous log | 71 | 87 of 90 (97%) |\n| Block counters changed 2-7 days ago | 4 | 4 of 5 (80%) |\n| Block counters changed 8-30 days ago | 2 | 0 of 2 (0%) |\n| Block counters flat for 30 days | 28 | 0 of 24 (0%) |",
+   "source": "SMART data + failure tickets up to the report date (src/collect.py)",
+   "required": true,
+   "later": false
+  },
+  "factors": {
+   "md": "| Factor | Decision it affects | This month's alarms | Separates real from false alarms? (AUC, 90% interval) | Why it matters | Source |\n|---|---|---|---|---|---|\n| New jump in block counters | Is the alarm real? | 68% of alarms | strong; 0.93 (0.88 to 0.97), higher in real alarms | Failing drives show a burst of bad blocks just before the ticket | reports/week3/README.md |\n| Drive age | What to test next? | median 2.32 (range 1.04 to 2.73) | moderate; 0.77 (0.68 to 0.86), higher in real alarms | Infant failures differ from later ones | https://doi.org/10.1109/tdsc.2021.3131571 |\n| Wear counter | What to test next? | median 355 (range 2 to 1.41e+03) | moderate; 0.75 (0.67 to 0.83), higher in real alarms | Failure rate changes with wear, but not in a simple rising line | https://doi.org/10.1145/2796314.2745848 |\n| Temperature | What to test next? | median 30 (range 24 to 38) | moderate; 0.65 (0.54 to 0.76), higher in real alarms | Higher temperature goes with higher failure rates | https://doi.org/10.1145/2796314.2745848 |\n| Earlier alarm on the same drive | Is the alarm real? | 21% of alarms | weak; 0.38 (0.30 to 0.44), lower in real alarms | Chronic false alarms come from a few drives | reports/monthly/README.md |\n| CRC (interface) errors | What to test next? | median 0 (range 0 to 4.42e+04) | none shown; 0.44 (0.36 to 0.52) | Points to the link or cable rather than the NAND (usual meaning, not verified for this vendor) | src/explain.py |\n| Write workload | What to test next? | median 7.49e+08 (range 0 to 5.69e+09) | none shown; 0.55 (0.46 to 0.64) | Workload is linked to failures; system writes do not always reflect wear | https://doi.org/10.1145/2796314.2745848 |\n| Uncorrectable errors | What to test next? | median 0 (range 0 to 9.54e+04) | none shown; 0.49 (0.44 to 0.53) | Symptom before failure | https://doi.org/10.1145/2928275.2928278 |\n| Missing logs | Can the result be trusted? | median 0 (range 0 to 6) | none shown; 0.51 (0.46 to 0.55) | Changes across a gap cannot be dated | reports/eda/README.md |",
+   "source": "configs/factors.yaml + judged earlier alarms (src/collect.py separation)",
+   "required": true,
+   "later": false
+  },
+  "factors_missing": {
+   "md": "| Factor not in our data | Decision it affects | Why it matters | Source |\n|---|---|---|---|\n| Node and rack | One drive or many? | Failures in the same node or rack are common | https://www.usenix.org/conference/fast21/presentation/han |\n| Firmware version | One drive or many? | Studied as a reliability factor | https://www.usenix.org/conference/fast20/presentation/maneas |\n| Latency (slow drive) | How urgent is it? | Drives can become slow without stopping | https://www.usenix.org/conference/atc22/presentation/lu |\n| Backup status and data importance | How urgent is it? | Sets the cost of a wrong choice | reasoning only, no source |",
+   "source": "configs/factors.yaml",
+   "required": true,
+   "later": false
+  },
+  "chart_factors": {
+   "md": "![Factors ranked by separation](charts/factors.png)",
+   "source": "judged earlier alarms (src/collect.py separation)",
+   "required": true,
+   "later": false
+  },
+  "shap": {
+   "md": "| Model input | Mean effect on score | Raises the score in |\n|---|---|---|\n| unused reserved blocks (norm, 180) | +0.118 | 92% of alarms |\n| runtime bad blocks (raw, 183) | +0.093 | 92% of alarms |\n| reallocated sectors (raw, 5) | +0.088 | 92% of alarms |\n| reallocated sectors (norm, 5) | +0.078 | 92% of alarms |\n| runtime bad blocks (norm, 183) | +0.059 | 92% of alarms |\n| reallocated sectors · 30-day change (raw, 5) | +0.038 | 73% of alarms |\n| runtime bad blocks · 30-day change (raw, 183) | +0.036 | 73% of alarms |\n| power-on hours (raw, 9) | +0.028 | 90% of alarms |",
+   "source": "models/2019-11/MB1.joblib (SHAP on alarm days)",
+   "required": true,
+   "later": false
+  },
+  "open_changed": {
+   "md": "| Drive | Alarm day | Score | Pattern | Earlier alarms | Age (years) | Temperature | Missing logs, last 7 days |\n|---|---|---|---|---|---|---|---|\n| 26487 | 2019-11-30 | 0.93 | Block counters changed since the previous log | 0 | 2.2 | 30 | 0 |\n| 31209 | 2019-11-30 | 0.92 | Block counters changed since the previous log | 0 | 2.4 | 31 | 0 |\n| 33537 | 2019-11-30 | 0.89 | Block counters changed since the previous log | 0 | 2.3 | 29 | 1 |\n| 2179 | 2019-11-30 | 0.86 | Block counters changed since the previous log | 0 | 2.3 | 28 | 1 |\n| 17834 | 2019-11-04 | 0.55 | Block counters changed 8-30 days ago | 0 | 2.4 | 31 | 6 |\n| 4534 | 2019-11-01 | 0.81 | Block counters changed 8-30 days ago | 1 | 2.7 | 28 | 0 |\n| 37910 | 2019-11-01 | 0.80 | Block counters changed 2-7 days ago | 1 | 1.3 | 36 | 0 |\n| 7622 | 2019-11-01 | 0.73 | Block counters changed since the previous log | 1 | 1.9 | 30 | 0 |\n| 42040 | 2019-11-01 | 0.72 | Block counters changed 2-7 days ago | 2 | 2.3 | 28 | 0 |",
+   "source": "reports/monthly/2019-11/alerts.csv + SMART data",
+   "required": true,
+   "later": false
+  },
+  "open_flat": {
+   "md": "| Drive | Alarm day | Score | Pattern | Earlier alarms | Age (years) | Temperature | Missing logs, last 7 days |\n|---|---|---|---|---|---|---|---|\n| 38373 | 2019-11-26 | 0.51 | Block counters flat for 30 days | 0 | 2.6 | 26 | 0 |\n| 8287 | 2019-11-20 | 0.50 | Block counters flat for 30 days | 0 | 2.4 | 38 | 0 |\n| 38374 | 2019-11-13 | 0.54 | Block counters flat for 30 days | 0 | 2.5 | 27 | 4 |\n| 34257 | 2019-11-13 | 0.52 | Block counters flat for 30 days | 0 | 2.5 | 27 | 4 |\n| 32954 | 2019-11-04 | 0.58 | Block counters flat for 30 days | 0 | 2.5 | 29 | 0 |\n| 24413 | 2019-11-02 | 0.62 | Block counters flat for 30 days | 1 | 2.2 | 28 | 0 |\n| 32953 | 2019-11-02 | 0.58 | Block counters flat for 30 days | 1 | 2.5 | 29 | 0 |\n| 18144 | 2019-11-02 | 0.52 | Block counters flat for 30 days | 0 | 2.5 | 27 | 0 |\n| 8302 | 2019-11-02 | 0.51 | Block counters flat for 30 days | 1 | 2.3 | 36 | 0 |\n| 8407 | 2019-11-02 | 0.50 | Block counters flat for 30 days | 1 | 2.1 | 30 | 0 |\n| 8343 | 2019-11-01 | 0.87 | Block counters flat for 30 days | 1 | 1.0 | 29 | 0 |\n| 34092 | 2019-11-01 | 0.72 | Block counters flat for 30 days | 2 | 2.2 | 26 | 0 |\n| 6214 | 2019-11-01 | 0.71 | Block counters flat for 30 days | 2 | 2.2 | 25 | 0 |\n| 4499 | 2019-11-01 | 0.69 | Block counters flat for 30 days | 2 | 2.0 | 27 | 1 |\n| 6357 | 2019-11-01 | 0.69 | Block counters flat for 30 days | 2 | 2.1 | 26 | 0 |\n| 8335 | 2019-11-01 | 0.67 | Block counters flat for 30 days | 2 | 2.3 | 33 | 0 |\n| 7578 | 2019-11-01 | 0.65 | Block counters flat for 30 days | 2 | 2.1 | 25 | 0 |\n| 22505 | 2019-11-01 | 0.63 | Block counters flat for 30 days | 1 | 2.5 | 27 | 0 |\n| 31880 | 2019-11-01 | 0.60 | Block counters flat for 30 days | 1 | 2.1 | 26 | 0 |\n| 43375 | 2019-11-01 | 0.58 | Block counters flat for 30 days | 0 | 2.3 | 31 | 0 |\n| 34616 | 2019-11-01 | 0.56 | Block counters flat for 30 days | 1 | 2.3 | 29 | 1 |\n| 33659 | 2019-11-01 | 0.55 | Block counters flat for 30 days | 0 | 2.2 | 33 | 0 |\n| 14763 | 2019-11-01 | 0.52 | Block counters flat for 30 days | 1 | 2.5 | 27 | 0 |\n| 16307 | 2019-11-01 | 0.52 | Block counters flat for 30 days | 0 | 2.5 | 26 | 0 |\n| 17291 | 2019-11-01 | 0.51 | Block counters flat for 30 days | 0 | 2.2 | 31 | 0 |\n| 31479 | 2019-11-01 | 0.51 | Block counters flat for 30 days | 1 | 2.1 | 26 | 0 |\n| 38376 | 2019-11-01 | 0.51 | Block counters flat for 30 days | 0 | 2.5 | 27 | 1 |",
+   "source": "reports/monthly/2019-11/alerts.csv + SMART data",
+   "required": true,
+   "later": false
+  },
+  "tickets": {
+   "md": "| Month | Failure tickets |\n|---|---|\n| 2019-06 | 109 |\n| 2019-07 | 85 |\n| 2019-08 | 52 |\n| 2019-09 | 57 |\n| 2019-10 | 72 |\n| 2019-11 | 95 |",
+   "source": "data/interim/failures.parquet",
+   "required": true,
+   "later": false
+  },
+  "chart_tickets": {
+   "md": "![Failure tickets per month](charts/tickets.png)",
+   "source": "data/interim/failures.parquet",
+   "required": true,
+   "later": false
+  },
+  "checks": {
+   "md": "| Check | First value | Second value | Agree? |\n|---|---|---|---|\n| Alarm count: alerts.csv against summary.json | 105 | 105 | yes |\n| Threshold: model file against summary.json | 0.5030 | 0.5030 | yes |\n| Training and validation dates: model file against config | ['2018-01-01', '2019-04-27'] ['2019-05-27', '2019-10-02'] | ['2018-01-01', '2019-04-27'] ['2019-05-27', '2019-10-02'] | yes |\n| Number of features: model file against config | 30 | 30 | yes |\n| Validation precision within 10 points of judged earlier alarms (other months' models) | 83% | 75% | yes |\n| Alarms counted per month against unique drives | 226 | 194 | **NO** |",
+   "source": "src/collect.py",
+   "required": true,
+   "later": false
+  },
+  "limitations": {
+   "md": "- **Training-set construction uses full-period information**: rows, labels and features are time-separated,\n  but which drives count as \"healthy\", which history of a failed drive is kept (its last 120 days), and\n  which SMART columns are used were decided from the whole two years. The effect on results is not measured.\n- **No untouched test month**: the ALARM rule was tightened after seeing Nov 2019\n  ([disclosure](reports/monthly/README.md)), so 73% / 32% is not a fully clean holdout result.\n- **Drive-level SMART, not NAND test data**: these are field telemetry of whole SSDs; die / block /\n  wafer-level characterization data (what a NAND device team works with) is much richer.\n- **Anonymized vendors and drive models**: SMART attribute meanings differ by vendor, so failure-mode\n  names are interpretations.\n- **Labels are trouble tickets**, not physical failure analysis: a ticket can be triggered by the very\n  SMART event the model detects (see the 1-day lead time).\n- **Sampling**: training uses all failed drives + 6,000 healthy drives per model (another 6,000 held out\n  for validation); thresholds are therefore set on noisy estimates. The monthly run scores the whole fleet,\n  which showed sampled precision is optimistic (MB1 81.5% sampled vs 73% exact).\n- **Coverage**: high-precision alerts work only for MB1; for other models SMART rarely shows the failure\n  coming, and the system correctly raises few or no alerts.",
+   "source": "README.md section 7",
+   "required": true,
+   "later": true
+  },
+  "modes": {
+   "md": "| Failure mode | Drives | Top SHAP signals |\n|---|---|---|\n| 0 | 1412 | unused reserved blocks (norm, 180); reallocated sectors (norm, 5); reallocated sectors · 30-day change (raw, 5) |\n| 1 | 393 | power-on hours (raw, 9); power cycles (raw, 12); CRC errors (raw, 199) |",
+   "source": "reports/week3/failure_modes_summary.json (fit on the whole period)",
+   "required": false,
+   "later": true
+  }
+ }
+}

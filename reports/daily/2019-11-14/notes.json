@@ -1,0 +1,11 @@
+{
+ "main": [
+  "All four drives logged yesterday with clean counters, so the jump is dated to today and the log gap does not explain it. High wear, heat and heavy writes are each absent on at least one drive, so none is common to all."
+ ],
+ "drives": {
+  "1991": "Bad blocks jump after a clean history. Wear is higher than nearly all drives of similar age. Temperature and writes are not extreme.",
+  "18458": "Bad blocks jump after a clean history. Wear, temperature, writes and CRC errors are not extreme for its age.",
+  "35851": "Bad blocks jump after a clean history. Wear, temperature, writes and CRC errors are all extreme for its age. The CRC count was already present before the jump, so it is not part of today's change.",
+  "20329": "Bad blocks jump after a clean history. It is the youngest of the four and colder than nearly all drives of similar age. Wear is ordinary, so high wear and heat are absent here."
+ }
+}

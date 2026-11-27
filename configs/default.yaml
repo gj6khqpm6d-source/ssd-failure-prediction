@@ -1,0 +1,131 @@
+# Single source of truth for every tunable choice. Scripts read this file;
+# nothing important is hard-coded. Override with: python run.py --config configs/other.yaml
+
+seed: 42                     # fixed seed -> reproducible splits, sampling and models
+
+paths:
+  raw: data/raw              # Tianchi files as downloaded (read-only)
+  interim: data/interim      # cleaned / joined tables
+  processed: data/processed  # feature matrices ready for training
+  models: models
+  reports: reports
+
+data:
+  # Tianchi dataset 95044 (DSN'21 / WEFR). File names exactly as downloaded into paths.raw.
+  smart_zips: [smartlog2018ssd.zip, smartlog2019ssd.zip]   # one yyyymmdd.csv per day inside
+  failure_zip: ssd_failure_label.csv.zip
+  # A drive is identified by (model, disk_id): the dataset docs say serial numbers are
+  # unique *within* a drive model, so disk_id alone could merge two different drives.
+  drive_key: [model, disk_id]
+
+label:
+  # Positive = drive fails within the next N days. 30 is the WEFR / MVTRF setting;
+  # lead-time analysis (innovation 1) sweeps this.
+  horizon_days: 30
+  drop_after_failure: true   # rows after the failure date would leak the answer
+
+split:
+  # Protocol of the WEFR paper (DSN'21, Sec. V-A): test on each of the last months SEPARATELY,
+  # retraining on everything before it; the pre-test period is split 8:2 by day into train/validation.
+  # Our test months are shifted one month earlier than the paper's (Oct-Dec): the data ends
+  # 2019-12-31, so a December alarm cannot be verified (its 30-day future is missing).
+  # Extra safety vs. the paper: a `horizon_days` purge gap before validation and before test, so
+  # no training label depends on a failure inside a later period.
+  data_start: "2018-01-01"
+  data_end:   "2019-12-31"
+  test_months: ["2019-09", "2019-10", "2019-11"]
+  valid_frac: 0.2
+
+sample:
+  # The full table (273M rows) does not fit in RAM, so we sample DRIVES, never single rows of
+  # a drive's history (window features need the history). All failed drives are kept.
+  healthy_drives_per_model: 12000
+  # Held-out healthy drives (Week 4): half of the sampled healthy drives NEVER enter training; validation
+  # thresholds and test metrics use only these held-out drives - standard practice, so the model is never
+  # scored on drives it has seen. (Tested: memorisation was NOT why sampled precision was optimistic -
+  # held-out and trained-on drives get false alarms equally rarely; the cause is sampling noise in the
+  # top 0.1% of scores. See reports/monthly/README.md.)
+  holdout_healthy_frac: 0.5
+  healthy_day_frac: 0.34      # keep ~1/3 of healthy days (random) - ONLY before full_days_from:
+  full_days_from: "2019-04-01"  # validation/test need EVERY day (drive-level "first alarm" metric)
+  failed_history_days: 120    # for failed drives keep the 120 days before failure (positives +
+                              # hard negatives 31..120 days out + history for 30-day features)
+  chunk_drives: 1500          # drives processed per chunk (memory control: ~1M grid rows x ~140 cols)
+  # Every kept healthy row gets weight = 1 / (drive fraction x day fraction) so that
+  # precision / false-alarm rate are estimated for the WHOLE fleet, not the sample.
+
+clean:
+  max_missing_frac: 0.5      # per model: drop SMART columns missing on > half of that model's rows
+  max_gap_fill_days: 5       # missing days (EDA: up to 5 in a row) are forward-filled for windows
+
+features:
+  diff_windows: [1, 7, 30]   # change of raw counters over 1 / 7 / 30 calendar days
+  rolling_max_window: 7      # largest single-day jump in the last 7 days (sudden error bursts)
+
+select:
+  methods: [pearson, spearman, rf_importance, xgb_importance]  # WEFR-style rank aggregation
+  top_k: 30
+
+train:
+  models: [logreg, random_forest, xgboost, lightgbm]
+  imbalance: downsample      # applied to TRAINING rows only
+  healthy_to_failed_ratio: 10
+
+evaluate:
+  # (1) deployable: threshold chosen on VALIDATION to maximise drive-level F0.5, then frozen for test
+  # (2) precision-first: lowest threshold reaching `target_precision` on VALIDATION, frozen for test
+  #     ("we only pull a drive when at least half of such alarms are real failures")
+  # (3) paper-comparable: precision at the SAME drive-level recall the paper reports (Table VI, WEFR row)
+  target_precision: 0.5
+  paper_recall: {MA1: 0.37, MA2: 0.32, MB1: 0.34, MB2: 0.32, MC1: 0.18, MC2: 0.19}
+  paper_precision: {MA1: 0.63, MA2: 0.57, MB1: 0.75, MB2: 0.85, MC1: 0.49, MC2: 0.52}
+  paper_f05: {MA1: 0.55, MA2: 0.49, MB1: 0.61, MB2: 0.64, MC1: 0.36, MC2: 0.38}
+
+monthly:
+  # Innovation 3 - `python run.py --month YYYY-MM`: retrain on the past, score EVERY drive, report.
+  algorithm: random_forest   # the paper's model (Week 2, on the test months, also ranked it best for MB1)
+  # Two alert levels, both thresholds chosen on VALIDATION (never on the month being scored):
+  #   ALARM = lowest threshold with >= evaluate.target_precision drive-level precision on validation,
+  #           raised to the best-F0.5 threshold if that is stricter (keeps a safety margin: the edge of
+  #           the validation curve did not transfer - MB1 Nov-2019 fell to 35%); "pull the drive".
+  #           None if no threshold reaches the target.
+  #   WATCH = lowest threshold with >= watch_precision on validation (lower confidence:
+  #           "check it / move data off it first"); also none if validation never reaches it
+  watch_precision: 0.2
+  fleet_chunk_drives: 20000  # drives per feature chunk when scoring the whole fleet (memory)
+  max_explained: 300         # SHAP reasons for at most this many flagged drives per drive model
+  report_top_n: 25           # rows per drive model in the HTML alert table (CSV has all)
+
+evidence:
+  # Alarm evidence page - `python -m src.evidence_page` -> reports/evidence/<model>_<month>.html
+  model: MB1                   # signals in src/evidence.py are chosen for MB1
+  month: "2019-11"
+  earlier_months: ["2019-09", "2019-10"]   # monthly runs that give the alarm history
+  history_days: 60             # SMART days shown before the alarm
+  peer_age_hours: 2000         # "similar age" = power-on hours within +-2000 (about 12 weeks)
+
+daily:
+  # Daily run - `python -m src.daily --date YYYY-MM-DD` -> reports/daily/<date>/
+  model: MB1
+  quiet_days: 90               # a drive counts as "new" again only after this many days without an alarm
+  max_details: 15              # full signal profile for at most this many drives per report
+
+agent:
+  # Model that may add to the daily report (src/agent). Any OpenAI-compatible service works: change these settings only.
+  base_url: https://api.deepseek.com
+  model: deepseek-flash         # tools + pictures + thinking (api-docs.deepseek.com, read 2026-11-25)
+  key_env: DEEPSEEK_API_KEY_SSD_REPORT_AGENT     # name of the environment variable that holds the key; never put the key here
+  pictures: true                # false for a model that cannot see images
+  max_output_tokens: 16000
+  timeout_seconds: 180
+  max_cost_usd: 0.20            # per report day; the run stops before the next call once this is reached
+  max_cost_usd_total: 2.00      # for one run over several days (src.agent.run --to)
+  usd_per_million: {input: 0.30, cached_input: 0.006, output: 1.20}   # DeepSeek peak prices, so the estimate is an upper bound
+  extra: {reasoning_effort: high}
+  mode: single                  # single = code does the lookups, one model call writes (main version); full = the agent chooses its lookups
+  summary: true                 # also write the written report with suggested checks (src/agent/summary.py)
+  summary_rule:                 # code picks each drive's suggestion; the model only explains it
+    min_judged: 5               # a track record counts only with at least this many judged earlier alarms like it
+    failed_share: 0.5           # "strong record": at least this share of those judged alarms failed
+    common_share: 0.5           # a mark shared by at least this share of today's jump drives does not raise a drive to "check first"
+    common_min: 3               # ... only on days with at least this many jump drives

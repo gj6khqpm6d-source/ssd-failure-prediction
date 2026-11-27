@@ -1,0 +1,706 @@
+[
+  {
+    "model": "MA1",
+    "k": 3,
+    "silhouette": {
+      "2": 0.6949810955844447,
+      "3": 0.7396923680140425,
+      "4": 0.3933965268574231,
+      "5": 0.38668311309896575,
+      "6": 0.3966581807879479
+    },
+    "failed_drives": 1364,
+    "clusters": [
+      {
+        "cluster": 0,
+        "drives": 187,
+        "share": 0.13709677419354838,
+        "median_score": 0.8636440015051982,
+        "alarm_rate@0.5": 0.9786096256684492,
+        "top_features": [
+          [
+            "power-loss protection (norm, 175)",
+            4.08
+          ],
+          [
+            "power-loss protection \u00b7 7-day change (norm, 175)",
+            0.656
+          ],
+          [
+            "reallocated sectors (norm, 5)",
+            0.299
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.245
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-08": 34,
+          "2019-01": 25,
+          "2018-04": 19
+        },
+        "busiest_month_share": 0.18181818181818182
+      },
+      {
+        "cluster": 1,
+        "drives": 978,
+        "share": 0.717008797653959,
+        "median_score": 0.86364587524725,
+        "alarm_rate@0.5": 0.9591002044989775,
+        "top_features": [
+          [
+            "wear-levelling / erase count (norm, 173)",
+            4.316
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.347
+          ],
+          [
+            "power-loss protection \u00b7 7-day change (raw, 175)",
+            0.243
+          ],
+          [
+            "wear-levelling / erase count \u00b7 7-day change (norm, 173)",
+            0.196
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-08": 374,
+          "2019-01": 130,
+          "2018-09": 73
+        },
+        "busiest_month_share": 0.3824130879345603
+      },
+      {
+        "cluster": 2,
+        "drives": 199,
+        "share": 0.14589442815249268,
+        "median_score": 0.13383961226127125,
+        "alarm_rate@0.5": 0.09045226130653267,
+        "top_features": [
+          [
+            "power-on hours (raw, 9)",
+            0.711
+          ],
+          [
+            "power-loss protection (raw, 175)",
+            0.371
+          ],
+          [
+            "power-loss protection \u00b7 7-day change (raw, 175)",
+            0.263
+          ],
+          [
+            "ECC recovered (raw, 195)",
+            0.203
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-08": 64,
+          "2019-01": 14,
+          "2018-12": 13
+        },
+        "busiest_month_share": 0.32160804020100503
+      }
+    ]
+  },
+  {
+    "model": "MA2",
+    "k": 4,
+    "silhouette": {
+      "2": 0.4669762112871637,
+      "3": 0.5065741520986283,
+      "4": 0.527235419141824,
+      "5": 0.3667294659247711,
+      "6": 0.4154092112826714
+    },
+    "failed_drives": 857,
+    "clusters": [
+      {
+        "cluster": 0,
+        "drives": 56,
+        "share": 0.06534422403733955,
+        "median_score": 0.8458783387733486,
+        "alarm_rate@0.5": 0.9821428571428571,
+        "top_features": [
+          [
+            "power-loss protection \u00b7 7-day change (norm, 175)",
+            2.162
+          ],
+          [
+            "power-loss protection (norm, 175)",
+            1.521
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.369
+          ],
+          [
+            "power-loss protection (raw, 175)",
+            0.129
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-08": 8,
+          "2018-09": 7,
+          "2018-07": 7
+        },
+        "busiest_month_share": 0.14285714285714285
+      },
+      {
+        "cluster": 1,
+        "drives": 39,
+        "share": 0.045507584597432905,
+        "median_score": 0.8115487360483943,
+        "alarm_rate@0.5": 0.9743589743589743,
+        "top_features": [
+          [
+            "media wear-out indicator (norm, 233)",
+            2.961
+          ],
+          [
+            "total LBAs written \u00b7 30-day change (raw, 241)",
+            0.34
+          ],
+          [
+            "total LBAs read (raw, 242)",
+            0.238
+          ],
+          [
+            "total LBAs read \u00b7 30-day change (raw, 242)",
+            0.18
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-09": 12,
+          "2019-11": 10,
+          "2019-03": 4
+        },
+        "busiest_month_share": 0.3076923076923077
+      },
+      {
+        "cluster": 2,
+        "drives": 46,
+        "share": 0.05367561260210035,
+        "median_score": 0.8124999559216632,
+        "alarm_rate@0.5": 0.9130434782608695,
+        "top_features": [
+          [
+            "CRC errors \u00b7 30-day change (raw, 199)",
+            2.392
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.396
+          ],
+          [
+            "runtime bad blocks (raw, 183)",
+            0.314
+          ],
+          [
+            "unexpected power loss (raw, 174)",
+            0.205
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-01": 15,
+          "2018-07": 4,
+          "2018-12": 4
+        },
+        "busiest_month_share": 0.32608695652173914
+      },
+      {
+        "cluster": 3,
+        "drives": 716,
+        "share": 0.8354725787631272,
+        "median_score": 0.39537830456769596,
+        "alarm_rate@0.5": 0.37988826815642457,
+        "top_features": [
+          [
+            "total LBAs read \u00b7 30-day change (raw, 242)",
+            0.419
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.349
+          ],
+          [
+            "unexpected power loss (raw, 174)",
+            0.231
+          ],
+          [
+            "total LBAs written \u00b7 30-day change (raw, 241)",
+            0.229
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-03": 298,
+          "2018-08": 76,
+          "2018-05": 38
+        },
+        "busiest_month_share": 0.41620111731843573
+      }
+    ]
+  },
+  {
+    "model": "MB1",
+    "k": 2,
+    "silhouette": {
+      "2": 0.6740424027929477,
+      "3": 0.3829020109320083,
+      "4": 0.44145389293146786,
+      "5": 0.4390384639081428,
+      "6": 0.4348329037185841
+    },
+    "failed_drives": 1805,
+    "clusters": [
+      {
+        "cluster": 0,
+        "drives": 1412,
+        "share": 0.7822714681440444,
+        "median_score": 0.9441994102500109,
+        "alarm_rate@0.5": 0.9950424929178471,
+        "top_features": [
+          [
+            "unused reserved blocks (norm, 180)",
+            3.059
+          ],
+          [
+            "reallocated sectors (norm, 5)",
+            0.481
+          ],
+          [
+            "reallocated sectors \u00b7 30-day change (raw, 5)",
+            0.433
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.331
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-05": 387,
+          "2019-12": 122,
+          "2019-03": 73
+        },
+        "busiest_month_share": 0.27407932011331443
+      },
+      {
+        "cluster": 1,
+        "drives": 393,
+        "share": 0.21772853185595567,
+        "median_score": 0.06880335323149177,
+        "alarm_rate@0.5": 0.035623409669211195,
+        "top_features": [
+          [
+            "power-on hours (raw, 9)",
+            0.168
+          ],
+          [
+            "power cycles (raw, 12)",
+            0.124
+          ],
+          [
+            "CRC errors (raw, 199)",
+            0.103
+          ],
+          [
+            "wear-range delta (raw, 177)",
+            0.093
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-06": 48,
+          "2019-02": 27,
+          "2019-11": 26
+        },
+        "busiest_month_share": 0.12213740458015267
+      }
+    ]
+  },
+  {
+    "model": "MB2",
+    "k": 2,
+    "silhouette": {
+      "2": 0.4589054643486631,
+      "3": 0.34378272177396035,
+      "4": 0.38594735173284433,
+      "5": 0.39944220173599937,
+      "6": 0.38862705283986526
+    },
+    "failed_drives": 601,
+    "clusters": [
+      {
+        "cluster": 0,
+        "drives": 110,
+        "share": 0.18302828618968386,
+        "median_score": 0.8576092880880509,
+        "alarm_rate@0.5": 0.9,
+        "top_features": [
+          [
+            "reallocated sectors (norm, 5)",
+            1.621
+          ],
+          [
+            "uncorrectable errors (raw, 187)",
+            0.667
+          ],
+          [
+            "runtime bad blocks \u00b7 max 1-day jump (7 d) (raw, 183)",
+            0.373
+          ],
+          [
+            "unused reserved blocks \u00b7 7-day change (raw, 180)",
+            0.289
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-05": 29,
+          "2019-09": 8,
+          "2019-08": 7
+        },
+        "busiest_month_share": 0.2636363636363636
+      },
+      {
+        "cluster": 1,
+        "drives": 491,
+        "share": 0.8169717138103162,
+        "median_score": 0.20266457912685581,
+        "alarm_rate@0.5": 0.1364562118126273,
+        "top_features": [
+          [
+            "total LBAs read (raw, 242)",
+            0.461
+          ],
+          [
+            "power cycles (raw, 12)",
+            0.186
+          ],
+          [
+            "total LBAs written \u00b7 30-day change (raw, 241)",
+            0.162
+          ],
+          [
+            "unused reserved blocks (raw, 180)",
+            0.136
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-04": 52,
+          "2019-01": 45,
+          "2019-06": 27
+        },
+        "busiest_month_share": 0.10590631364562118
+      }
+    ]
+  },
+  {
+    "model": "MC1",
+    "k": 4,
+    "silhouette": {
+      "2": 0.5606332957701713,
+      "3": 0.5545330194250878,
+      "4": 0.5703249103259947,
+      "5": 0.381628597220013,
+      "6": 0.3860784179000775
+    },
+    "failed_drives": 10457,
+    "clusters": [
+      {
+        "cluster": 0,
+        "drives": 1119,
+        "share": 0.10700965860189347,
+        "median_score": 0.6088584615765783,
+        "alarm_rate@0.5": 0.7658623771224308,
+        "top_features": [
+          [
+            "uncorrectable errors (raw, 187)",
+            0.863
+          ],
+          [
+            "reserved blocks available (raw, 170)",
+            0.734
+          ],
+          [
+            "offline uncorrectable (raw, 198)",
+            0.425
+          ],
+          [
+            "unused reserved blocks \u00b7 30-day change (raw, 180)",
+            0.377
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-07": 137,
+          "2018-08": 129,
+          "2018-04": 105
+        },
+        "busiest_month_share": 0.1224307417336908
+      },
+      {
+        "cluster": 1,
+        "drives": 1357,
+        "share": 0.1297695323706608,
+        "median_score": 0.4862257211740367,
+        "alarm_rate@0.5": 0.44141488577745025,
+        "top_features": [
+          [
+            "offline uncorrectable (raw, 198)",
+            1.642
+          ],
+          [
+            "reserved blocks available (raw, 170)",
+            0.632
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.191
+          ],
+          [
+            "power cycles \u00b7 30-day change (raw, 12)",
+            0.107
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-11": 390,
+          "2019-05": 374,
+          "2019-06": 154
+        },
+        "busiest_month_share": 0.28739867354458365
+      },
+      {
+        "cluster": 2,
+        "drives": 7018,
+        "share": 0.6711293870134838,
+        "median_score": 0.1549592418463599,
+        "alarm_rate@0.5": 0.00028498147620404675,
+        "top_features": [
+          [
+            "wear-levelling / erase count (raw, 173)",
+            0.659
+          ],
+          [
+            "wear-levelling / erase count \u00b7 30-day change (raw, 173)",
+            0.189
+          ],
+          [
+            "wear-levelling / erase count \u00b7 7-day change (raw, 173)",
+            0.128
+          ],
+          [
+            "power-on hours (raw, 9)",
+            0.081
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-09": 1167,
+          "2019-10": 1099,
+          "2019-08": 993
+        },
+        "busiest_month_share": 0.16628669136506127
+      },
+      {
+        "cluster": 3,
+        "drives": 963,
+        "share": 0.09209142201396193,
+        "median_score": 0.02705714548495558,
+        "alarm_rate@0.5": 0.0020768431983385254,
+        "top_features": [
+          [
+            "power-on hours (raw, 9)",
+            0.148
+          ],
+          [
+            "reallocated sectors (norm, 5)",
+            0.021
+          ],
+          [
+            "temperature (raw, 194)",
+            0.009
+          ],
+          [
+            "offline uncorrectable \u00b7 30-day change (raw, 198)",
+            0.008
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-09": 60,
+          "2019-02": 59,
+          "2018-11": 55
+        },
+        "busiest_month_share": 0.06230529595015576
+      }
+    ]
+  },
+  {
+    "model": "MC2",
+    "k": 5,
+    "silhouette": {
+      "2": 0.3194317570725682,
+      "3": 0.38721914772394656,
+      "4": 0.399838060982317,
+      "5": 0.4075749610500668,
+      "6": 0.3925058874347888
+    },
+    "failed_drives": 1127,
+    "clusters": [
+      {
+        "cluster": 0,
+        "drives": 349,
+        "share": 0.30967169476486245,
+        "median_score": 0.9333364793741983,
+        "alarm_rate@0.5": 0.997134670487106,
+        "top_features": [
+          [
+            "reallocated sectors (raw, 5)",
+            1.069
+          ],
+          [
+            "temperature (raw, 194)",
+            0.886
+          ],
+          [
+            "reallocated sectors \u00b7 30-day change (raw, 5)",
+            0.884
+          ],
+          [
+            "temperature (norm, 194)",
+            0.629
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-09": 95,
+          "2018-10": 78,
+          "2018-08": 66
+        },
+        "busiest_month_share": 0.2722063037249284
+      },
+      {
+        "cluster": 1,
+        "drives": 235,
+        "share": 0.2085181898846495,
+        "median_score": 0.8848748059720404,
+        "alarm_rate@0.5": 0.9744680851063829,
+        "top_features": [
+          [
+            "offline uncorrectable (raw, 198)",
+            1.511
+          ],
+          [
+            "reallocated sectors (raw, 5)",
+            1.502
+          ],
+          [
+            "temperature (raw, 194)",
+            0.444
+          ],
+          [
+            "reallocated sectors \u00b7 30-day change (raw, 5)",
+            0.281
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-11": 104,
+          "2019-05": 29,
+          "2018-10": 19
+        },
+        "busiest_month_share": 0.4425531914893617
+      },
+      {
+        "cluster": 2,
+        "drives": 119,
+        "share": 0.10559006211180125,
+        "median_score": 0.6463890896314071,
+        "alarm_rate@0.5": 0.7478991596638656,
+        "top_features": [
+          [
+            "power-on hours (raw, 9)",
+            1.133
+          ],
+          [
+            "temperature (norm, 194)",
+            0.931
+          ],
+          [
+            "temperature (raw, 194)",
+            0.918
+          ],
+          [
+            "reallocated sectors (raw, 5)",
+            0.309
+          ]
+        ],
+        "failure_months_top3": {
+          "2018-08": 34,
+          "2018-09": 30,
+          "2018-11": 15
+        },
+        "busiest_month_share": 0.2857142857142857
+      },
+      {
+        "cluster": 3,
+        "drives": 296,
+        "share": 0.2626441881100266,
+        "median_score": 0.2529146160162761,
+        "alarm_rate@0.5": 0.08108108108108109,
+        "top_features": [
+          [
+            "wear-levelling / erase count \u00b7 30-day change (raw, 173)",
+            0.938
+          ],
+          [
+            "temperature (raw, 194)",
+            0.447
+          ],
+          [
+            "temperature (norm, 194)",
+            0.393
+          ],
+          [
+            "wear-levelling / erase count (raw, 173)",
+            0.348
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-06": 34,
+          "2019-10": 32,
+          "2019-08": 32
+        },
+        "busiest_month_share": 0.11486486486486487
+      },
+      {
+        "cluster": 4,
+        "drives": 128,
+        "share": 0.11357586512866016,
+        "median_score": 0.027409377930634457,
+        "alarm_rate@0.5": 0.0,
+        "top_features": [
+          [
+            "power-on hours (raw, 9)",
+            0.162
+          ],
+          [
+            "command timeouts (raw, 188)",
+            0.123
+          ],
+          [
+            "wear-levelling / erase count (raw, 173)",
+            0.046
+          ],
+          [
+            "power-on hours \u00b7 max 1-day jump (7 d) (raw, 9)",
+            0.028
+          ]
+        ],
+        "failure_months_top3": {
+          "2019-04": 12,
+          "2019-08": 10,
+          "2018-11": 10
+        },
+        "busiest_month_share": 0.09375
+      }
+    ]
+  }
+]

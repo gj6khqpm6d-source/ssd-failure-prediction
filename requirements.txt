@@ -1,0 +1,28 @@
+# Core data handling
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14.0        # fast Parquet I/O for the multi-GB SMART logs
+pyyaml>=6.0          # reads configs/default.yaml
+tqdm>=4.66
+
+# Statistics / modelling
+scipy>=1.11          # Pearson / Spearman for WEFR-style ranking
+scikit-learn>=1.4    # Logistic Regression, Random Forest, metrics
+xgboost>=2.0
+lightgbm>=4.1
+
+# Interpretability
+shap>=0.44
+
+# Plots and report
+matplotlib>=3.8
+seaborn>=0.13
+jinja2>=3.1          # HTML report templating
+mistune>=3.0         # Markdown -> HTML for the alarm report
+
+# Week-0 warm-up dataset (UCI SECOM)
+ucimlrepo>=0.0.7
+
+# Dev / notebooks
+jupyterlab>=4.0
+pytest>=8.0

@@ -1,0 +1,84 @@
+{
+ "by": "hand-written example",
+ "calls": [
+  {
+   "tool": "rate_change",
+   "args": {
+    "drive": 7622,
+    "signal": "r_183"
+   }
+  },
+  {
+   "tool": "fixed_ratio",
+   "args": {
+    "drive": 7622,
+    "signal": "r_183",
+    "other": "r_182"
+   }
+  },
+  {
+   "tool": "how_rare",
+   "args": {
+    "drive": 7622,
+    "signal": "r_182"
+   }
+  },
+  {
+   "tool": "find_resources",
+   "args": {
+    "topic": "bad blocks"
+   }
+  }
+ ],
+ "items": [
+  {
+   "drives": [
+    7622
+   ],
+   "title": "Old damage, growing faster than before",
+   "message": "Bad blocks grew {e1.per_day_before} a day until {e1.break_day} and {e1.per_day_after} a day since. In {e2.same_ratio} of {e2.logs_with_a_change} logs with a change, each erase fail came with {e2.ratio} bad blocks.",
+   "reason": "The charts above start at zero, so this growth looks flat.",
+   "panels": [
+    {
+     "chart": "changes",
+     "signals": [
+      "r_183"
+     ],
+     "drives": [
+      7622
+     ],
+     "days": 60,
+     "reference": "none",
+     "highlight": null
+    },
+    {
+     "chart": "changes",
+     "signals": [
+      "r_182"
+     ],
+     "drives": [
+      7622
+     ],
+     "days": 60,
+     "reference": "none",
+     "highlight": null
+    },
+    {
+     "chart": "growth",
+     "signals": [
+      "r_180"
+     ],
+     "drives": [
+      7622
+     ],
+     "days": 60,
+     "reference": "none",
+     "highlight": null
+    }
+   ],
+   "resources": [
+    "microsoft2016"
+   ]
+  }
+ ]
+}

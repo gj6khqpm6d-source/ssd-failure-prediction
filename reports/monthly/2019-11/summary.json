@@ -1,0 +1,482 @@
+[
+  {
+    "model": "MA1",
+    "alarm_threshold": null,
+    "watch_threshold": null,
+    "periods": {
+      "train": [
+        "2018-01-01",
+        "2019-04-27"
+      ],
+      "valid": [
+        "2019-05-27",
+        "2019-10-02"
+      ],
+      "test": [
+        "2019-11-01",
+        "2019-12-01"
+      ]
+    },
+    "features": [
+      "n_173",
+      "r_195",
+      "r_195_max7",
+      "r_175_d7",
+      "n_173_d7",
+      "n_175",
+      "r_194",
+      "r_175_max7",
+      "r_9_d30",
+      "r_196",
+      "n_5",
+      "r_190",
+      "r_195_d30",
+      "r_195_d7",
+      "r_195_d1",
+      "r_5",
+      "n_190",
+      "r_175_d30",
+      "r_175_d1",
+      "n_175_d7",
+      "r_188",
+      "r_194_max7",
+      "r_190_max7",
+      "r_9",
+      "r_1",
+      "r_175",
+      "r_9_d7",
+      "r_9_max7",
+      "r_172",
+      "n_196"
+    ],
+    "validation": {
+      "failed_drives": 18.0,
+      "alarm_precision": 0.0,
+      "alarm_recall": 0.0,
+      "watch_precision": 0.0,
+      "watch_recall": 0.0
+    },
+    "drives_scored": 22548,
+    "alarms": 0,
+    "watch": 0,
+    "backfill": {
+      "failing_drives": 1,
+      "alarm": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      },
+      "watch": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      }
+    }
+  },
+  {
+    "model": "MA2",
+    "alarm_threshold": null,
+    "watch_threshold": null,
+    "periods": {
+      "train": [
+        "2018-01-01",
+        "2019-04-27"
+      ],
+      "valid": [
+        "2019-05-27",
+        "2019-10-02"
+      ],
+      "test": [
+        "2019-11-01",
+        "2019-12-01"
+      ]
+    },
+    "features": [
+      "r_241_d30",
+      "n_233",
+      "r_241",
+      "r_241_d7",
+      "r_242_d30",
+      "r_242_d7",
+      "r_241_d1",
+      "r_241_max7",
+      "r_199_d30",
+      "r_174",
+      "r_242_max7",
+      "n_175",
+      "r_192",
+      "r_9",
+      "r_175",
+      "r_12",
+      "r_242_d1",
+      "r_199_max7",
+      "n_170",
+      "n_175_d7",
+      "r_5",
+      "r_183",
+      "r_199_d7",
+      "n_5",
+      "r_175_d7",
+      "r_174_d30",
+      "r_242",
+      "n_232",
+      "r_192_max7",
+      "n_190"
+    ],
+    "validation": {
+      "failed_drives": 26.0,
+      "alarm_precision": 0.0,
+      "alarm_recall": 0.0,
+      "watch_precision": 0.0,
+      "watch_recall": 0.0
+    },
+    "drives_scored": 84189,
+    "alarms": 0,
+    "watch": 0,
+    "backfill": {
+      "failing_drives": 32,
+      "alarm": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      },
+      "watch": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      }
+    }
+  },
+  {
+    "model": "MB1",
+    "alarm_threshold": 0.5029779091244272,
+    "watch_threshold": 0.28685055739936094,
+    "periods": {
+      "train": [
+        "2018-01-01",
+        "2019-04-27"
+      ],
+      "valid": [
+        "2019-05-27",
+        "2019-10-02"
+      ],
+      "test": [
+        "2019-11-01",
+        "2019-12-01"
+      ]
+    },
+    "features": [
+      "n_180",
+      "n_5",
+      "r_5",
+      "r_183",
+      "n_183",
+      "r_9",
+      "r_5_d30",
+      "r_241_d30",
+      "r_241_d7",
+      "n_190",
+      "r_242",
+      "n_194",
+      "r_241_max7",
+      "r_190",
+      "r_177",
+      "r_194",
+      "r_241_d1",
+      "r_177_d30",
+      "r_180",
+      "r_180_d30",
+      "r_177_d7",
+      "n_180_d7",
+      "r_241",
+      "r_183_max7",
+      "n_242",
+      "r_183_d30",
+      "r_12",
+      "n_183_d7",
+      "r_199",
+      "r_177_max7"
+    ],
+    "validation": {
+      "failed_drives": 389.0,
+      "alarm_precision": 0.8316181213545859,
+      "alarm_recall": 0.5141388174807198,
+      "watch_precision": 0.2042707999322159,
+      "watch_recall": 0.5115681233933161
+    },
+    "drives_scored": 41124,
+    "alarms": 105,
+    "watch": 287,
+    "backfill": {
+      "failing_drives": 222,
+      "alarm": {
+        "alerts": 105,
+        "tp": 74,
+        "fp": 31,
+        "precision": 0.7047619047619048,
+        "recall": 0.3333333333333333,
+        "lead_median_days": 1.0
+      },
+      "watch": {
+        "alerts": 392,
+        "tp": 74,
+        "fp": 318,
+        "precision": 0.18877551020408162,
+        "recall": 0.3333333333333333,
+        "lead_median_days": 1.0
+      }
+    }
+  },
+  {
+    "model": "MB2",
+    "alarm_threshold": null,
+    "watch_threshold": 0.5112976363574362,
+    "periods": {
+      "train": [
+        "2018-01-01",
+        "2019-04-27"
+      ],
+      "valid": [
+        "2019-05-27",
+        "2019-10-02"
+      ],
+      "test": [
+        "2019-11-01",
+        "2019-12-01"
+      ]
+    },
+    "features": [
+      "n_5",
+      "n_183",
+      "r_242",
+      "r_5",
+      "n_180",
+      "r_183",
+      "r_242_d30",
+      "r_180",
+      "r_183_d30",
+      "r_12",
+      "r_180_d30",
+      "r_5_d30",
+      "r_177_d30",
+      "r_187",
+      "r_180_d7",
+      "r_9_max7",
+      "r_242_d7",
+      "r_177_d7",
+      "r_181",
+      "n_187",
+      "n_181",
+      "r_199_d30",
+      "r_5_d7",
+      "r_183_max7",
+      "r_5_max7",
+      "r_195",
+      "r_242_d1",
+      "r_241_d30",
+      "r_182_d30",
+      "r_181_d30"
+    ],
+    "validation": {
+      "failed_drives": 120.0,
+      "alarm_precision": 0.0,
+      "alarm_recall": 0.0,
+      "watch_precision": 0.20722667212844278,
+      "watch_recall": 0.175
+    },
+    "drives_scored": 45865,
+    "alarms": 0,
+    "watch": 62,
+    "backfill": {
+      "failing_drives": 36,
+      "alarm": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      },
+      "watch": {
+        "alerts": 62,
+        "tp": 1,
+        "fp": 61,
+        "precision": 0.016129032258064516,
+        "recall": 0.027777777777777776,
+        "lead_median_days": 0.0
+      }
+    }
+  },
+  {
+    "model": "MC1",
+    "alarm_threshold": 0.5555239997524694,
+    "watch_threshold": 0.4547334259175273,
+    "periods": {
+      "train": [
+        "2018-01-01",
+        "2019-04-27"
+      ],
+      "valid": [
+        "2019-05-27",
+        "2019-10-02"
+      ],
+      "test": [
+        "2019-11-01",
+        "2019-12-01"
+      ]
+    },
+    "features": [
+      "r_170",
+      "r_5",
+      "r_196",
+      "r_180",
+      "r_180_d30",
+      "r_5_d30",
+      "r_170_d30",
+      "r_12_d30",
+      "r_196_d30",
+      "r_198",
+      "r_9",
+      "r_187",
+      "n_194",
+      "r_173",
+      "r_194",
+      "r_180_d7",
+      "r_198_max7",
+      "r_1_d30",
+      "r_5_max7",
+      "r_194_d30",
+      "r_170_max7",
+      "r_5_d7",
+      "r_173_d7",
+      "n_5",
+      "r_1",
+      "r_173_d30",
+      "r_1_max7",
+      "r_198_d30",
+      "r_196_max7",
+      "n_170"
+    ],
+    "validation": {
+      "failed_drives": 5788.0,
+      "alarm_precision": 0.5405405405405406,
+      "alarm_recall": 0.0034554250172771253,
+      "watch_precision": 0.20281849723599382,
+      "watch_recall": 0.006046993780234969
+    },
+    "drives_scored": 179078,
+    "alarms": 38,
+    "watch": 90,
+    "backfill": {
+      "failing_drives": 1154,
+      "alarm": {
+        "alerts": 38,
+        "tp": 9,
+        "fp": 29,
+        "precision": 0.23684210526315788,
+        "recall": 0.00779896013864818,
+        "lead_median_days": 13.0
+      },
+      "watch": {
+        "alerts": 128,
+        "tp": 15,
+        "fp": 113,
+        "precision": 0.1171875,
+        "recall": 0.012998266897746967,
+        "lead_median_days": 12.0
+      }
+    }
+  },
+  {
+    "model": "MC2",
+    "alarm_threshold": null,
+    "watch_threshold": null,
+    "periods": {
+      "train": [
+        "2018-01-01",
+        "2019-04-27"
+      ],
+      "valid": [
+        "2019-05-27",
+        "2019-10-02"
+      ],
+      "test": [
+        "2019-11-01",
+        "2019-12-01"
+      ]
+    },
+    "features": [
+      "n_194",
+      "r_194",
+      "r_173_d7",
+      "r_173_d30",
+      "r_5_d30",
+      "r_170_d30",
+      "r_180_d30",
+      "r_196_d30",
+      "r_173_max7",
+      "r_173",
+      "r_5",
+      "r_170",
+      "r_196",
+      "r_198",
+      "r_9",
+      "r_180",
+      "n_173",
+      "r_5_d7",
+      "r_5_max7",
+      "r_180_d7",
+      "r_1",
+      "r_198_d30",
+      "r_9_max7",
+      "r_173_d1",
+      "r_1_d30",
+      "r_194_d30",
+      "r_194_max7",
+      "r_196_max7",
+      "r_188",
+      "r_170_max7"
+    ],
+    "validation": {
+      "failed_drives": 232.0,
+      "alarm_precision": 0.0,
+      "alarm_recall": 0.0,
+      "watch_precision": 0.0,
+      "watch_recall": 0.0
+    },
+    "drives_scored": 21706,
+    "alarms": 0,
+    "watch": 0,
+    "backfill": {
+      "failing_drives": 73,
+      "alarm": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      },
+      "watch": {
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_median_days": null
+      }
+    }
+  }
+]

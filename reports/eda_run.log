@@ -1,0 +1,38 @@
+{
+  "models": 6,
+  "rows": 273112284,
+  "drives": 475056,
+  "failed_drives_in_tickets": 16305,
+  "failure_tickets_raw": 16305,
+  "failed_drives_without_smart": 0,
+  "horizon_days": 30
+}
+                                               0           1           2           3           4           5
+model                                        MA1         MA2         MB1         MB2         MC1         MC2
+rows                                    20625668    69398968    26261218    31008712   115274126    10543592
+days                                         716         716         716         716         716         714
+date_from                             2018-01-01  2018-01-01  2018-01-01  2018-01-01  2018-01-01  2018-01-03
+date_to                               2019-12-31  2019-12-31  2019-12-31  2019-12-31  2019-12-31  2019-12-31
+drives                                     39962      118417       44401       48811      199662       23803
+drives_per_day_median                      28661      102534       38380       43451      170368       19134
+day_coverage_median                        0.971        0.97       0.963       0.966        0.96       0.956
+failed_drives                               1370         883        1807         604       10510        1131
+with_any_smart                              1370         883        1807         604       10510        1131
+logged_within_horizon_before_failure        1361         789        1803         597       10415        1122
+positive_rows                              34818       16192       50512       16484      294278       30418
+drives_with_logs_after_failure              1308         313        1482         276        3153         728
+gap_last_log_to_failure_days_median          0.0         2.0         0.0         1.0         1.0         0.0
+gap_last_log_to_failure_days_p90             1.0        51.0         1.0         2.0         2.0         2.0
+failure_rate_pct                           3.428       0.746        4.07       1.237       5.264       4.752
+positive_row_share_pct                     0.169       0.023       0.192       0.053       0.255       0.288
+columns_all_missing                           62          62          64          66          58          58
+columns_constant                              11          13           6           7          14          15
+
+Columns: 102 SMART columns; fully-missing per model:
+MA1    62
+MA2    62
+MB1    64
+MB2    66
+MC1    58
+MC2    58
+exit=0

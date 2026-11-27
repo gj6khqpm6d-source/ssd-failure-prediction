@@ -1,0 +1,6 @@
+model,algo,drives_full_runup,alarmed,alarmed_within_horizon,alarmed_too_early,lead_median_days,lead_p25_days,lead_p75_days,recall@0d,recall@3d,recall@7d,recall@14d,recall@21d,recall@30d,precision@H7,precision@H14,precision@H30,precision@H45,precision@H60,precision@H90
+MA2,Random Forest,23,12,8,4,18.0,8.25,20.0,0.348,0.304,0.261,0.217,0.043,0.0,0.0,0.001,0.001,0.001,0.001,0.002
+MB1,Random Forest,167,114,113,1,1.0,1.0,1.0,0.677,0.012,0.0,0.0,0.0,0.0,0.863,0.863,0.874,0.874,0.884,0.884
+MB2,Random Forest,34,6,6,0,1.5,0.25,15.5,0.176,0.059,0.059,0.059,0.029,0.0,0.026,0.026,0.03,0.03,0.03,0.03
+MC1,Random Forest,1857,43,26,17,11.5,2.25,14.0,0.014,0.01,0.009,0.005,0.001,0.0,0.01,0.025,0.031,0.046,0.052,0.069
+MC2,Random Forest,75,2,2,0,1.0,1.0,1.0,0.027,0.0,0.0,0.0,0.0,0.0,0.023,0.023,0.023,0.023,0.023,0.023

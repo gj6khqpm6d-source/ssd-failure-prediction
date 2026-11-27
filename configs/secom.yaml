@@ -1,0 +1,30 @@
+# Week-0 warm-up: UCI SECOM (semiconductor fab process data, 1567 runs x 590 sensors, 104 fails).
+# Same habits as the SSD project: time-based split, train-only fitting, no accuracy headline.
+
+seed: 42
+
+paths:
+  cache: data/secom/secom.parquet       # downloaded once via ucimlrepo, then reused
+  out: reports/secom                    # results table, markdown summary, figures
+
+split:
+  # Runs are in strict time order (2008-07-19 -> 2008-10-17). Earliest 60% train,
+  # next 20% validation (model choice + threshold), last 20% test (touched once).
+  train_frac: 0.6
+  valid_frac: 0.2
+
+clean:
+  max_missing_frac: 0.5   # drop sensors missing on more than half of TRAINING runs
+  # remaining gaps -> median of the TRAINING data (a sensor reading, not a label, so median is safe)
+
+select:
+  # WEFR-style rank aggregation, computed on training data only.
+  methods: [pearson, spearman, rf_importance, xgb_importance]
+  top_k: 40
+
+threshold:
+  # Pick the alarm threshold on VALIDATION so that at most this share of good runs is flagged.
+  # A fab engineer cares about "how many good wafers do we send for review per real failure".
+  max_false_alarm_rate: 0.10
+
+bootstrap_rounds: 1000    # resamples of the test set -> confidence intervals for the metrics

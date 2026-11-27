@@ -1,0 +1,22 @@
+# Checked resources the agent may link to. It chooses an id; it can never type a URL.
+# read: what was actually read when the entry was added. same_data: studies Alibaba SSDs from the same source, so in a
+# replay it could reveal later results; such entries are hidden from the agent.
+resources:
+  - {id: facebook2015, topics: [wear, temperature, writes], read: abstract, same_data: false,
+     title: A Large-Scale Study of Flash Memory Failures in the Field, url: "https://doi.org/10.1145/2796314.2745848",
+     says: "Failure rate does not simply rise with wear; higher temperature goes with higher failure rates"}
+  - {id: google2016, topics: [uncorrectable, read errors, age], read: abstract, same_data: false,
+     title: "Flash Reliability in Production: The Expected and the Unexpected", url: "https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder",
+     says: "Raw bit error rate does not predict uncorrectable errors"}
+  - {id: microsoft2016, topics: [bad blocks, symptoms, design], read: abstract, same_data: false,
+     title: "SSD Failures in Datacenters: What? When? and Why?", url: "https://doi.org/10.1145/2928275.2928278",
+     says: "Design, provisioning and operational factors are studied together with symptoms before failure"}
+  - {id: netapp2020, topics: [firmware, bad blocks, raid], read: abstract, same_data: false,
+     title: A Study of SSD Reliability in Large Scale Enterprise Storage Deployments, url: "https://www.usenix.org/conference/fast20/presentation/maneas",
+     says: "Includes the effect of firmware versions and correlations inside a RAID group"}
+  - {id: lifespan2021, topics: [age, infant failures], read: abstract, same_data: false,
+     title: "Lifespan and Failures of SSDs and HDDs: Similarities, Differences, and Prediction Models", url: "https://doi.org/10.1109/tdsc.2021.3131571",
+     says: "High infant mortality; infant and later failures differ"}
+  - {id: alibaba2021, topics: [location, rack, correlated], read: abstract, same_data: true,
+     title: An In-Depth Study of Correlated Failures in Production SSD-Based Data Centers, url: "https://www.usenix.org/conference/fast21/presentation/han",
+     says: "Failures in the same node or rack are common"}

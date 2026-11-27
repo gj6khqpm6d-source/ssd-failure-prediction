@@ -1,0 +1,88 @@
+{
+  "splits": {
+    "train": {
+      "runs": 940,
+      "fails": 76,
+      "fail_rate": 0.081,
+      "from": "2008-07-19",
+      "to": "2008-09-20"
+    },
+    "valid": {
+      "runs": 313,
+      "fails": 11,
+      "fail_rate": 0.035,
+      "from": "2008-09-20",
+      "to": "2008-10-02"
+    },
+    "test": {
+      "runs": 314,
+      "fails": 17,
+      "fail_rate": 0.054,
+      "from": "2008-10-02",
+      "to": "2008-10-17"
+    }
+  },
+  "cleaning": {
+    "sensors_raw": 590,
+    "dropped_mostly_missing": 24,
+    "dropped_constant": 122,
+    "sensors_kept": 444
+  },
+  "best": {
+    "features": "all",
+    "model": "Random Forest",
+    "threshold": 0.1086,
+    "pr_auc": 0.07,
+    "roc_auc": 0.524,
+    "recall": 0.176,
+    "precision": 0.054,
+    "false_alarm_rate": 0.178,
+    "ci95": {
+      "pr_auc": [
+        0.036,
+        0.161
+      ],
+      "roc_auc": [
+        0.38,
+        0.671
+      ],
+      "recall": [
+        0.0,
+        0.364
+      ],
+      "precision": [
+        0.0,
+        0.121
+      ],
+      "false_alarm_rate": [
+        0.135,
+        0.223
+      ]
+    }
+  },
+  "shap_model": "Random Forest",
+  "shap_top10": [
+    "s60",
+    "s34",
+    "s29",
+    "s65",
+    "s461",
+    "s122",
+    "s342",
+    "s145",
+    "s1",
+    "s469"
+  ],
+  "wefr_top10": [
+    "s60",
+    "s22",
+    "s248",
+    "s34",
+    "s1",
+    "s520",
+    "s104",
+    "s461",
+    "s164",
+    "s123"
+  ]
+}

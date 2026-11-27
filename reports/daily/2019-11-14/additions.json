@@ -1,0 +1,45 @@
+{
+ "by": "hand-written example",
+ "calls": [
+  {
+   "tool": "how_rare",
+   "args": {
+    "drive": 35851,
+    "signal": "r_241"
+   }
+  },
+  {
+   "tool": "list_abnormal",
+   "args": {
+    "drive": 35851
+   }
+  }
+ ],
+ "items": [
+  {
+   "drives": [
+    35851
+   ],
+   "title": "Total writes are also extreme",
+   "message": "{e1.share_at_or_above} of similar-age drives have as many total writes. By chance, {e2.ordinary_drives_abnormal_beyond_blocks} of ordinary drives show some abnormal signal.",
+   "reason": "The report does not chart total writes.",
+   "panels": [
+    {
+     "chart": "histogram",
+     "signals": [
+      "r_241"
+     ],
+     "drives": [
+      35851
+     ],
+     "days": 60,
+     "reference": "none",
+     "highlight": null
+    }
+   ],
+   "resources": [
+    "facebook2015"
+   ]
+  }
+ ]
+}

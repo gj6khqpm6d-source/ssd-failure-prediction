@@ -1,0 +1,7 @@
+model,alarm_drive_months,correct_drive_months,failing_drive_months,precision_drive_month,recall_drive_month,alarm_drives,first_alarm_correct,precision_unique,failing_drives,caught_drives,recall_unique,ticket_drives,ticket_caught,recall_ticket
+MA1,0,0,3,,0.0,0,0,,2,0,0.0,2,0,0.0
+MA2,0,0,62,,0.0,0,0,,41,0,0.0,28,0,0.0
+MB1,226,165,512,0.7301,0.3223,194,161,0.8299,354,162,0.4576,224,157,0.7009
+MB2,0,0,111,,0.0,0,0,,80,0,0.0,67,0,0.0
+MC1,55,11,5264,0.2,0.0021,52,10,0.1923,3551,11,0.0031,3121,11,0.0035
+MC2,0,0,219,,0.0,0,0,,152,0,0.0,117,0,0.0

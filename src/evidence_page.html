@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSD alarm evidence</title>
+<style>
+:root{--bg:#f5f5f3;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#dedcd6;--band:#e3e2dd;--s1:#2a78d6;--up:#e34948;--sel:#e6effb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111110;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#383835;--band:#34342f;--s1:#3987e5;--up:#e66767;--sel:#1d2c40}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0}h2{font-size:15px;margin:0 0 8px}h3{font-size:13px;margin:0 0 4px;font-weight:600}
+.m{color:var(--ink2);font-size:12.5px}.wrap{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:80vh}
+nav{border-right:1px solid var(--line);padding:12px}nav select,nav label{display:block;width:100%;margin-bottom:8px;font:inherit;color:inherit}
+nav select{padding:5px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+#list{max-height:calc(100vh - 220px);overflow:auto}
+#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;padding:7px 6px;cursor:pointer}
+#list button[aria-current=true]{background:var(--sel)}main{padding:16px 20px 60px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.two .card{margin:0}.two{margin-bottom:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kp b{display:block;font-size:17px;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}svg{width:100%;display:block}svg text{fill:var(--ink2);font-size:10.5px}
+ul{margin:0;padding-left:18px}li{margin-bottom:4px}table{border-collapse:collapse;font-size:12.5px;width:100%}td,th{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px;display:none;box-shadow:0 2px 8px #0003;white-space:pre}
+.scroll{max-height:300px;overflow:auto}summary{cursor:pointer}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--line)}#list{max-height:200px}main{padding:16px}}
+</style></head><body>
+<header><h1 id="title"></h1><div class="m">Evidence known on each alarm day. The page does not decide, and the score is a ranking value, not a failure probability.</div></header>
+<div class="wrap"><nav><select id="pat" aria-label="Filter by pattern"></select>
+<label><input type="checkbox" id="rep"> Repeat alarms only</label><label><input type="checkbox" id="rev"> Reveal true outcomes</label>
+<div class="m" id="count"></div><div id="list"></div></nav><main id="main"></main></div><div id="tip" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),M=D.meta,$=i=>document.getElementById(i);let cur=D.drives[0];
+$('title').textContent=`${M.model} alarm evidence, ${M.month} (${D.drives.length} alarms)`;
+function el(t,a={},...k){const n=document.createElement(t);for(const[q,v]of Object.entries(a))n.setAttribute(q,v);n.append(...k.filter(x=>x!=null));return n}
+function sv(t,a={},txt){const n=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[q,v]of Object.entries(a))n.setAttribute(q,v);if(txt!=null)n.textContent=txt;return n}
+const pc=x=>x>.99&&x<1?'over 99%':x>0&&x<.01?'under 1%':Math.round(x*100)+'%';
+function fmt(v){if(v==null)return'no log';const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(1)+'B':a>=1e6?(v/1e6).toFixed(1)+'M':a>=1e4?(v/1e3).toFixed(1)+'K':(+v.toPrecision(4)).toString()}
+const ratio=s=>{const n=s.correct+s.false;return n?`${s.correct} of ${n} correct`:'none judged yet'};
+function list(){const p=$('pat').value,r=$('rep').checked,rows=D.drives.filter(d=>(!p||d.pattern===p)&&(!r||d.previous_alarms.length));
+ $('count').textContent=`${rows.length} shown`;$('list').replaceChildren(...rows.map(d=>{const b=el('button',{'aria-current':d===cur},`Drive ${d.disk_id}`,el('div',{class:'m'},`${d.as_of} · ${M.patterns[d.pattern]}${d.previous_alarms.length?' · repeat':''}${$('rev').checked?' · '+D.outcomes[d.disk_id].text:''}`));
+ b.onclick=()=>{cur=d;list();show()};return b}))}
+function chart(name,dates,v,lo,hi,thr,note){const W=320,H=130,L=44,R=8,T=8,B=20,all=[...v,...(lo||[]),...(hi||[]),thr].filter(x=>x!=null);
+ let mn=Math.min(...all),mx=Math.max(...all);if(mn===mx){mx+=1;mn=mn>=1?mn-1:mn}if(thr!=null){mn=0;mx=1}const pad=(mx-mn)*.06;mn=Math.max(mn-pad,mn>=0?0:mn-pad);mx+=pad;
+ const X=i=>L+i/(dates.length-1)*(W-L-R),Y=q=>T+(1-(q-mn)/(mx-mn))*(H-T-B),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':name});
+ [mn,mx].forEach(q=>{s.append(sv('line',{x1:L,x2:W-R,y1:Y(q),y2:Y(q),stroke:'var(--line)'}),sv('text',{x:L-4,y:Y(q)+4,'text-anchor':'end'},fmt(q)))});
+ if(lo){let run=[];const flush=()=>{if(run.length>1)s.append(sv('polygon',{points:[...run.map(i=>`${X(i)},${Y(hi[i])}`),...run.reverse().map(i=>`${X(i)},${Y(lo[i])}`)].join(' '),fill:'var(--band)',stroke:'var(--band)','stroke-width':2}));run=[]};
+  dates.forEach((_,i)=>lo[i]!=null&&hi[i]!=null?run.push(i):flush());flush()}
+ if(thr!=null)s.append(sv('line',{x1:L,x2:W-R,y1:Y(thr),y2:Y(thr),stroke:'var(--ink2)','stroke-dasharray':'4 3'}),sv('text',{x:L+3,y:Y(thr)-3},'threshold'));
+ let p='',pen=false;v.forEach((q,i)=>{if(q==null){pen=false;return}p+=(pen?'L':'M')+X(i)+' '+Y(q);pen=true});s.append(sv('path',{d:p,fill:'none',stroke:'var(--s1)','stroke-width':2}));
+ const n=dates.length-1;if(v[n]!=null)s.append(sv('circle',{cx:X(n),cy:Y(v[n]),r:4,fill:'var(--s1)',stroke:'var(--card)','stroke-width':2}));
+ s.append(sv('text',{x:L,y:H-5},dates[0]),sv('text',{x:W-R,y:H-5,'text-anchor':'end'},dates[n]+' (alarm)'));
+ const cr=sv('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'});s.append(cr);
+ s.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(n,Math.round(((e.clientX-b.left)/b.width*W-L)/(W-L-R)*n)));cr.setAttribute('x1',X(i));cr.setAttribute('x2',X(i));cr.setAttribute('visibility','visible');
+  const t=$('tip');t.textContent=`${dates[i]}\n${fmt(v[i])}${lo&&lo[i]!=null?`\nfleet 5-95%: ${fmt(lo[i])} to ${fmt(hi[i])}`:''}`;t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-190)+'px';t.style.top=e.clientY+12+'px'};
+ s.onpointerleave=()=>{cr.setAttribute('visibility','hidden');$('tip').style.display='none'};
+ return el('div',{},el('h3',{},name),s,note?el('div',{class:'m'},note):null)}
+function ul(a,none){return a.length?el('ul',{},...a.map(x=>el('li',{},x))):el('div',{class:'m'},none)}
+function kp(v,l){return el('div',{},el('b',{},v),el('span',{class:'m'},l))}
+function shap(d){const m=Math.max(...d.shap.map(x=>Math.abs(x.s))),W=520,r=26,H=d.shap.length*r+4,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'SHAP contributions'});
+ d.shap.forEach((x,i)=>{const w=Math.max(1,Math.abs(x.s)/m*110),c=370;s.append(sv('text',{x:0,y:i*r+16},x.f),sv('rect',{x:x.s>0?c:c-w,y:i*r+5,width:w,height:14,rx:3,fill:x.s>0?'var(--up)':'var(--s1)'}),sv('text',{x:W,y:i*r+16,'text-anchor':'end'},(x.s>0?'+':'')+x.s.toFixed(3)))});
+ s.append(sv('line',{x1:370,x2:370,y1:0,y2:H,stroke:'var(--ink2)'}));return s}
+function show(){const d=cur,P=d.profile,o=D.outcomes[d.disk_id],V=M.valid_stats;
+ const ch=el('div',{class:'charts'},chart('Model score',P.dates,d.scores,null,null,d.threshold,`Scores start on ${M.month}-01, when this model came into use`),...Object.entries(M.signals).map(([c,n])=>{const q=P.series[c],b=d.peers.below[c];return chart(n,P.dates,q.v,q.lo,q.hi,null,b==null?'':`Higher than ${pc(b)} of ${d.peers.peers.toLocaleString()} drives of similar age`)}));
+ const th=el('tr',{},el('th',{},'Date'),el('th',{},'Score'),...Object.values(M.signals).map(n=>el('th',{},n)));
+ const tb=el('table',{},th,...P.dates.map((t,i)=>el('tr',{},el('td',{},t),el('td',{class:'n'},d.scores[i]==null?'':String(d.scores[i])),...Object.keys(M.signals).map(c=>el('td',{class:'n'},fmt(P.series[c].v[i]))))).reverse());
+ $('main').replaceChildren(
+ el('section',{class:'card'},el('h2',{},`Drive ${d.disk_id}, ALARM on ${d.as_of}`),el('div',{class:'kp'},kp(d.score.toFixed(2),`score (threshold ${d.threshold.toFixed(2)})`),kp(M.patterns[d.pattern],'block-counter pattern'),kp(ratio(d.similar),'earlier alarms, same pattern'),kp(String(d.previous_alarms.length),'earlier alarms on this drive since Sep 2019'+(d.previous_alarms.length?': '+d.previous_alarms.join(', '):'')),kp(String(d.alarms_same_day),`${M.model} alarms that day (${d.alarms_last_7} in 7 days)${d.as_of.endsWith('-01')?'; inflated, because alarms restart each month':''}`)),
+  $('rev').checked?el('p',{},el('b',{},'True outcome: '),o.text):null),
+ el('div',{class:'two'},el('section',{class:'card'},el('h2',{},'Evidence for a real failure'),ul(d.for,'None of the fixed checks supports it.')),el('section',{class:'card'},el('h2',{},'Evidence against'),ul(d.against,'None of the fixed checks speaks against it.'))),
+ el('section',{class:'card'},el('h2',{},'Signal profile'),el('p',{class:'m'},`Blue line: this drive. Grey area: middle 90% of all ${M.model} drives that day, including drives that may fail later. Line breaks are missing logs (${P.missing_all} of ${P.dates.length} days). Drive age ${d.age_years} years powered on.`),ch,el('details',{},el('summary',{class:'m'},'Show values'),el('div',{class:'scroll'},tb))),
+ el('div',{class:'two'},el('section',{class:'card'},el('h2',{},'Why the model scored it high'),shap(d),el('p',{class:'m'},`Red pushes the score up, blue down. All other inputs: ${d.shap_rest>0?'+':''}${d.shap_rest.toFixed(3)}; base ${M.shap_base.toFixed(3)}. This explains the model, not the physical cause.`)),
+ el('section',{class:'card'},el('h2',{},'Can the model be trusted here?'),el('table',{},...[['Trained on',`${M.train[0]} to ${M.train[1]}`],['Training rows',`${M.train_rows.toLocaleString()} (${M.train_pos.toLocaleString()} positive)`],['Validation precision / recall',`${pc(V.alarm_precision)} / ${pc(V.alarm_recall)} (sampled, noisy)`],['Earlier alarms judged by this day',ratio(d.record)],['Alarms still inside 30 days',String(d.record.pending)],['Inputs outside training range',d.unusual.length?d.unusual.join('; '):'none'],['Recent failure tickets by month',Object.entries(d.failures_by_month).map(([m,n])=>`${m}: ${n}`).join(', ')]].map(([a,b])=>el('tr',{},el('th',{},a),el('td',{},b)))),el('p',{class:'m'},'An alarm is judged only after 30 days. Training-set selection used the full 2018-2019 period (see README limitations).'))),
+ el('section',{class:'card'},el('h2',{},'Not available'),ul(M.not_available)))}
+$('pat').append(el('option',{value:''},'All patterns'),...Object.entries(M.patterns).filter(([k])=>D.drives.some(d=>d.pattern===k)).map(([k,v])=>el('option',{value:k},`${v} (${D.drives.filter(d=>d.pattern===k).length})`)));
+['pat','rep'].forEach(i=>$(i).onchange=()=>{list()});$('rev').checked=false;$('rev').onchange=()=>{list();show()};list();show();
+</script></body></html>

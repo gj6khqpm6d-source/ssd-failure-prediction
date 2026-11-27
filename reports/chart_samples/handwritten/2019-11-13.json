@@ -1,0 +1,95 @@
+{
+ "by": "hand-written example",
+ "calls": [
+  {
+   "tool": "shared_group",
+   "args": {
+    "signal": "r_177"
+   }
+  },
+  {
+   "tool": "shared_group",
+   "args": {
+    "signal": "r_241"
+   }
+  },
+  {
+   "tool": "find_resources",
+   "args": {
+    "topic": "wear"
+   }
+  }
+ ],
+ "items": [
+  {
+   "drives": [
+    24240,
+    15890,
+    9162,
+    32243,
+    32578,
+    36539,
+    32307,
+    2176,
+    36542,
+    3830,
+    33438,
+    7622
+   ],
+   "title": "A heavily used group among the jump drives",
+   "message": "Wear is above the fleet line on {e1.above} of {e1.jump_drives} jump drives, against {e1.earlier_above} of {e1.earlier_jump_alarms} earlier jump alarms; total writes on {e2.above}. {e2.comparisons_so_far} signals were compared, so this is a lead.",
+   "reason": "The table above shows drives one by one, not as a group.",
+   "panels": [
+    {
+     "chart": "position",
+     "signals": [
+      "r_177"
+     ],
+     "drives": [
+      24240,
+      15890,
+      9162,
+      32243,
+      32578,
+      36539,
+      32307,
+      2176,
+      36542,
+      3830,
+      33438,
+      7622
+     ],
+     "days": 60,
+     "reference": "none",
+     "highlight": null
+    },
+    {
+     "chart": "position",
+     "signals": [
+      "r_241"
+     ],
+     "drives": [
+      24240,
+      15890,
+      9162,
+      32243,
+      32578,
+      36539,
+      32307,
+      2176,
+      36542,
+      3830,
+      33438,
+      7622
+     ],
+     "days": 60,
+     "reference": "none",
+     "highlight": null
+    }
+   ],
+   "resources": [
+    "facebook2015"
+   ]
+  }
+ ]
+}

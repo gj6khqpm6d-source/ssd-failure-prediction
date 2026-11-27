@@ -1,0 +1,37 @@
+# Factors that could change an engineer's decision about an SSD alarm. Edit this list after talking to
+# engineers: no source found so far surveys which factors they really use. Sources were read as abstracts.
+#   measure: column computed in src/collect.py for every alarm (null = not in our data)
+#   decision: real (is the alarm real?) | urgent | scope (one drive or many?) | next (what to test) | trust
+factors:
+  - {id: block_jump, name: New jump in block counters, decision: real, measure: block_jump,
+     why: "Failing drives show a burst of bad blocks just before the ticket", source: "reports/week3/README.md"}
+  - {id: repeat, name: Earlier alarm on the same drive, decision: real, measure: repeat,
+     why: "Chronic false alarms come from a few drives", source: "reports/monthly/README.md"}
+  - {id: uncorrectable, name: Uncorrectable errors, decision: next, measure: uncorrectable,
+     why: "Symptom before failure", source: "https://doi.org/10.1145/2928275.2928278"}
+  - {id: crc, name: CRC (interface) errors, decision: next, measure: crc,
+     why: "Points to the link or cable rather than the NAND (usual meaning, not verified for this vendor)", source: "src/explain.py"}
+  - {id: wear, name: Wear counter, decision: next, measure: wear,
+     why: "Failure rate changes with wear, but not in a simple rising line", source: "https://doi.org/10.1145/2796314.2745848"}
+  - {id: age, name: Drive age, decision: next, measure: age,
+     why: "Infant failures differ from later ones", source: "https://doi.org/10.1109/tdsc.2021.3131571"}
+  - {id: temperature, name: Temperature, decision: next, measure: temperature,
+     why: "Higher temperature goes with higher failure rates", source: "https://doi.org/10.1145/2796314.2745848"}
+  - {id: workload, name: Write workload, decision: next, measure: workload,
+     why: "Workload is linked to failures; system writes do not always reflect wear", source: "https://doi.org/10.1145/2796314.2745848"}
+  - {id: missing_logs, name: Missing logs, decision: trust, measure: missing_logs,
+     why: "Changes across a gap cannot be dated", source: "reports/eda/README.md"}
+  - {id: location, name: Node and rack, decision: scope, measure: null,
+     why: "Failures in the same node or rack are common", source: "https://www.usenix.org/conference/fast21/presentation/han"}
+  - {id: firmware, name: Firmware version, decision: scope, measure: null,
+     why: "Studied as a reliability factor", source: "https://www.usenix.org/conference/fast20/presentation/maneas"}
+  - {id: latency, name: Latency (slow drive), decision: urgent, measure: null,
+     why: "Drives can become slow without stopping", source: "https://www.usenix.org/conference/atc22/presentation/lu"}
+  - {id: redundancy, name: Backup status and data importance, decision: urgent, measure: null,
+     why: "Sets the cost of a wrong choice", source: "reasoning only, no source"}
+decisions:
+  real: Is the alarm real?
+  urgent: How urgent is it?
+  scope: One drive or many?
+  next: What to test next?
+  trust: Can the result be trusted?
