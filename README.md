@@ -23,7 +23,7 @@
 <p align="center">
   <img src="reports/final_sample/report_head_2019-11-13.png" alt="Daily report head for drive model MB1 on 13 Nov 2019: bottom line, drives to check first with their warning sign, drives to check today, no action, caveats" width="960" />
   <br />
-  <sub>The daily report for 13 Nov 2019 (<a href="https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/final_sample/MB1_2019-11-13_daily_report.html">open the full report</a>): decision first, the charts and tables behind it below.</sub>
+  <sub>The daily report for 13 Nov 2019 (<a href="https://raw.githack.com/gj6khqpm6d-source/ssd-failure-prediction/main/reports/final_sample/MB1_2019-11-13_daily_report.html">open the full report</a>): decision first, the charts and tables behind it below.</sub>
 </p>
 
 ## Why this project
@@ -245,7 +245,7 @@ reports/                       Results, figures, readout, interview guide, sampl
 - [Project plan](reports/project_plan.md) — problem, approach, timeline, risks.
 - [Technical readout](reports/readout.md) — write-up, recommendations, CV bullet, 2-minute interview story.
 - [Explanation for engineers](reports/explain_to_engineers.md) — the method in plain words.
-- Example reports, opened as web pages: [daily report, 13 Nov 2019](https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/final_sample/MB1_2019-11-13_daily_report.html) · [monthly report, Nov 2019](https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/monthly/2019-11/report.html) · [alarm evidence report](https://gj6khqpm6d-source.github.io/ssd-failure-prediction/reports/alarm_reports/MB1_2019-11/report.html).
+- Example reports, opened as web pages: [daily report, 13 Nov 2019](https://raw.githack.com/gj6khqpm6d-source/ssd-failure-prediction/main/reports/final_sample/MB1_2019-11-13_daily_report.html) · [monthly report, Nov 2019](https://raw.githack.com/gj6khqpm6d-source/ssd-failure-prediction/main/reports/monthly/2019-11/report.html) · [alarm evidence report](https://raw.githack.com/gj6khqpm6d-source/ssd-failure-prediction/main/reports/alarm_reports/MB1_2019-11/report.html).
 
 ## Data and license
 
