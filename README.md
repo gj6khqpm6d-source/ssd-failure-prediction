@@ -1,187 +1,240 @@
-# SSD Failure Prediction on 475K Alibaba SSDs
+<div align="center">
 
-> Predict which data-center SSDs will fail in the next 30 days from SMART telemetry,
-> reproduce published results (WEFR, DSN'21), then extend with lead-time analysis,
-> SHAP-based failure-mode discovery, and a one-command monthly report.
+<h1>SSD Failure Prediction</h1>
 
-**Status:** Weeks 0–4 done (warm-up, data + EDA, reproduction, lead time + failure modes, one-command monthly report) — see [reports/eda](reports/eda/README.md), [reports/week2](reports/week2/README.md), [reports/week3](reports/week3/README.md), [reports/monthly](reports/monthly/README.md). Then a daily report agent with its own evaluation (section 6).
+<h3>From 273M daily SMART logs to a one-page daily decision — with every number checked.</h3>
 
-## 1. Problem
-- Why SSD failures matter (data loss, replacement cost, fleet availability).
-- Failures are rare → heavy class imbalance; accuracy is meaningless as a headline.
-- Goal: high recall on failing drives at a low false-alarm rate, with alarms early enough to act on.
+<p>A reproduction of Alibaba's DSN'21 (WEFR) SSD failure prediction on 475K data-center drives, extended with lead-time analysis, SHAP failure-mode discovery, a one-command fleet pipeline, and a guarded LLM agent that writes the daily alarm report.</p>
 
-## 2. Data
-- Source: Alibaba large-scale SSD failure prediction dataset (Tianchi 95044, DSN'21 / WEFR).
-- Contents: daily SMART logs (2018–2019) for 475K SSDs (the dataset page says "500K+") of 6 drive models from 3 vendors + failure labels.
-- EDA ([reports/eda](reports/eda/README.md)): 273M daily rows, 716 days (2018-01-01 → 2019-12-31),
-  475K drives, 16.3K failed drives. Positive rows (fail within 30 days) are only 0.02–0.29% per model.
-  Vendors report different SMART sets (only 7 attributes shared by all 6 models), so every drive model
-  gets its own model. Failures arrive in bursts (e.g. MC1 in late 2019).
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/XGBoost%20%7C%20LightGBM-Boosting-2E7D32?style=for-the-badge" alt="XGBoost and LightGBM" />
+  <img src="https://img.shields.io/badge/SHAP-Explainability-8E44AD?style=for-the-badge" alt="SHAP" />
+  <img src="https://img.shields.io/badge/DeepSeek-Report%20agent-5B5BD6?style=for-the-badge" alt="DeepSeek" />
+</p>
 
-## 3. Method
-1. **Labeling** — positive if the drive fails within the next 30 days (configurable); records after the
-   first failure are dropped (they leak the answer); healthy-looking rows in the last 30 days are dropped
-   (their future is unknown).
-2. **Cleaning** — per drive model, keep SMART columns with ≤ 50% missing; a regular daily grid with gaps
-   of up to 5 days forward-filled; constant columns dropped. One model per drive model (vendors differ).
-3. **Sampling** — all failed drives + 12,000 healthy drives per model, split **by drive** into a train-only
-   half and a held-out half for validation / test; healthy rows re-weighted to the fleet.
-4. **Features** — raw / normalised SMART, 1/7/30-day changes, largest 1-day jump in 7 days.
-5. **Feature selection** — WEFR rank aggregation (Pearson, Spearman, RF, XGBoost), top 30.
-6. **Models** — Logistic Regression, Random Forest (paper: 100 trees, depth 13), XGBoost, LightGBM;
-   healthy training rows downsampled 10:1.
-7. **Validation** — paper protocol by time: test Sep / Oct / Nov 2019 separately, retrain on all earlier
-   data, 8:2 train / validation by day, 30-day purge gaps; thresholds chosen on validation only.
-8. **Metrics** — drive-level first-alarm precision, recall, F0.5, false alarms per month; never accuracy.
-9. **Explainability** — SHAP per drive; k-means on SHAP vectors of failed drives (failure modes).
+<p><a href="#results">Results</a> · <a href="#design-process">Design process</a> · <a href="#architecture">Architecture</a> · <a href="#quick-start">Quick start</a> · <a href="#evaluation-evidence">Evaluation</a></p>
 
-## 4. Results
-Drive-level, test months Sep–Nov 2019, retrained each month, thresholds chosen on validation only.
-**Exact** = Week-4 monthly run: every drive in the fleet scored, every alert checked against the real
-failure tickets. *Sampled* = Week-2 estimate from 6,000 held-out healthy drives re-weighted to the fleet.
+</div>
 
-| Drive model | Failing drive-months† | **Exact precision / recall** (ALARM) | Sampled estimate (algorithm with best test F0.5‡) | Paper P / R |
-|---|---|---|---|---|
-| **MB1** (MLC) | 512 | **73% / 32%** (~20 false alarms/month in ~41K drives) | 81.5% / 32% | 75% / 34% |
-| MA1 (MLC) | 142 in Apr–Jun 2019* | 44% / 23% (Apr–May: 56% / 24%) | — | 63% / 37% |
-| MC1 (TLC) | 5,264 | 20% / 0.2% (55 ALARMs) | 4% / 1% | 49% / 18% |
-| MB2, MA2, MC2 | 111 / 62 / 219 | no ALARMs — no threshold reaches 50% on validation | 0.3–4% / 1–19% | 52–85% / 19–32% |
+---
 
-\*MA1 had only 3 failures in Sep–Nov 2019 (its failures stopped after June), so it is evaluated earlier.
+<p align="center">
+  <img src="reports/final_sample/report_head_2019-11-13.png" alt="Daily report head for drive model MB1 on 13 Nov 2019: bottom line, drives to check first with their warning sign, drives to check today, no action, caveats" width="960" />
+  <br />
+  <sub>The daily report for 13 Nov 2019 (<a href="reports/final_sample/MB1_2019-11-13_daily_report.html">full report</a>): decision first, the charts and tables behind it below.</sub>
+</p>
 
-†Each test month is scored separately and the counts are added. The label looks 30 days ahead, so one drive
-can count in two months. Unique drives Sep–Nov (`python -m src.drive_counts`): MB1 354, MC1 3,551,
-MB2 / MA2 / MC2 80 / 41 / 152. **Counting each drive once, MB1 is 83% precision (161 of 194 first alarms
-correct) and 46% recall (162 of 354).** The 73% / 32% headline keeps the month-by-month protocol; whether
-the paper counts drives in exactly this way has not been confirmed.
+## Why this project
 
-‡Picked by looking at test results, so this column is optimistic; the exact column always uses Random Forest
-(the paper's model, but also noted as best in Week 2 on these same test months).
+SSD failures are rare (0.02–0.29% of daily records are within 30 days of a failure) but costly: data loss, emergency replacement, lost capacity. Operators need a short list of drives they can trust, early enough to act.
 
-- **Reproduced where the data carries the signal**: MB1 within 2 points of the paper; MA1 below it (56% / 24% vs 63% / 37%, on different months).
-- **Why the others fall short**: only failures whose NAND error counters move beforehand are predictable
-  from SMART — 49% of failing MB1 drives vs 5–21% for MB2/MA2/MC1/MC2 (MC1: 5% of failing vs 4% of
-  healthy drives). The system correctly stays silent there instead of raising thousands of false alarms.
-- **Sampled vs exact**: false alarms live in the top 0.1% of scores and cluster on a few chronic drives,
-  so a sample under-counts them; the whole-fleet run is the number to trust ([details](reports/monthly/README.md)).
+That makes three separate problems:
 
-## 5. Extensions (my contributions) — [reports/week3](reports/week3/README.md)
-1. **Lead-time analysis** — in this data SMART warns **1 day** ahead, not 30: MB1's alarms fire the day
-   before failure (median lead 1 day; 1.2% of failures caught ≥ 3 days ahead, from 167 drives failing in
-   Oct–Nov 2019, sampled run). MB1 is a strong *detector* (73% precision), not a weeks-ahead predictor.
-2. **SHAP failure-mode clustering** — distinct, vendor-specific modes: bad-block bursts (MB1), power-loss
-   protection faults (MA), offline-uncorrectable bursts and **accelerated wear** (MC1, TLC). MC1's 2019
-   failure surge is mostly one mode (81% of failures from May 2019): drives with higher erase counts than
-   age-matched peers (1.2–5× in a one-off check, not yet scripted), failing with ~95% of rated endurance
-   left, which suggests early wear-out. Silent modes (no SMART signal) bound achievable precision.
-3. **One-command automation** — `python run.py --month YYYY-MM` trains on rows dated before the month (see Limitations), scores
-   **every drive in the fleet** (~400K) in ~5 minutes, gives each flagged drive its SHAP reasons in plain
-   words, and writes a self-contained HTML report + CSV work lists. When the following 30 days are in
-   the data, it also checks every alert against the real failures (exact, not sampled).
-   See [reports/monthly](reports/monthly/README.md).
+- **Prediction** — score every drive every day from SMART telemetry without leaking the future, and measure it the way operators feel it: drive-level precision, recall and warning time, never accuracy.
+- **Understanding** — know *how early* the warning really comes and *which* failure patterns the model sees, so the alarms can be explained to engineers.
+- **Decision support** — turn a fleet of scores into a page an engineer can act on in a minute, where an LLM may write the words but can never invent a number.
 
-## 6. Daily report agent — [src/agent](src/agent/README.md)
-The monthly model raises alarms; an engineer still has to read the evidence and decide which drives to check
-today. The daily report puts that decision on one page, written by an LLM agent under strict code control.
+The project does not use NAND die / block / wafer test data, does not claim a 30-day early warning (the data gives about one day), and does not claim the agent is useful to engineers until a pilot measures it. Those boundaries are stated wherever a result is reported.
 
-![Report head, MB1 13 Nov 2019](reports/final_sample/report_head_2019-11-13.png)
+## Results
 
-**Design: code decides, the AI explains, a checker blocks mistakes.**
-1. **Code gathers the facts** for every alarmed drive: track record of similar alarms, values against
-   similar-age drives, own-history changes, charts marked red ([tools.py](src/agent/tools.py)).
-2. **Code picks the suggestion** with a fixed, testable rule — *check first* (new bad-block jump, strong
-   record and a second warning sign most of today's alarms do not share), *check today*, *watch*, *no action*
-   (`summary.suggest`, thresholds in [configs/default.yaml](configs/default.yaml)).
-3. **One model call (DeepSeek) writes one line per drive** saying what sets it apart. It may not type a
-   number: every number is a citation such as `{e7.typical_high}` that code fills in.
-4. **A checker refuses the draft** on any mistake — a typed number, another drive's fact, a cause or
-   probability claim, a before/after claim on a date when nothing changed, repeated words, a missing drive —
-   and sends it back (up to 3 drafts). If the model fails, a fixed template writes the lines instead, so
-   every day is published.
+Drive-level, test months Sep–Nov 2019, retrained each month, thresholds chosen on validation only. **Exact** = every drive in the fleet scored and every alert checked against the real failure tickets.
 
-Why not a free agent? An earlier planted-problem evaluation ([summary](reports/agent_eval/summary.md))
-showed one model call after fixed lookups matched a well-designed template (82% vs 84%) while a free
-tool-choosing agent scored lower (68%) at twice the cost. So analysis stays in code and the model gets
-the part templates are worst at: wording.
+| Drive model | Failing drive-months | **Exact precision / recall** (alarm) | Paper P / R |
+|---|---|---|---|
+| **MB1** (MLC) | 512 | **73% / 32%** (~20 false alarms/month in ~41K drives) | 75% / 34% |
+| MA1 (MLC) | 142 in Apr–Jun 2019 | 44% / 23% (Apr–May: 56% / 24%) | 63% / 37% |
+| MC1 (TLC) | 5,264 | 20% / 0.2% (55 alarms) | 49% / 18% |
+| MB2, MA2, MC2 | 111 / 62 / 219 | no alarms — no threshold reaches 50% precision on validation | 52–85% / 19–32% |
 
-**Evaluation — does it work?** ([results](reports/agent_eval/summary/results.md), `python -m src.agent.eval_summary`)
-All 24 report days of November 2019 (MB1), fixed-template writer:
+Counting each drive once instead of per month, MB1 is **83% precision (161 of 194 first alarms) and 46% recall (162 of 354)**. Details, footnotes and the sampled estimates: [reports/week2](reports/week2/README.md), [reports/monthly](reports/monthly/README.md).
 
-| Check | Result |
-|---|---|
-| Days published | 24 / 24 |
-| Numbers recomputed from the day's data by an independent verifier ([verify.py](src/agent/verify.py)) | 236 verified, **0 wrong**, 0 typed by the writer (7 rate-change dates have no independent recipe) |
-| Technical mistakes in the published text | 0 |
-| Typical model mistakes planted into accepted drafts, refused by the checker | **414 / 414** (20 kinds) |
+**Key findings**
 
-What this does and does not show:
-- It shows the pipeline and the safety net: a wrong number or unsupported claim cannot reach the report,
-  and every day gets a report. The first run of this evaluation found a real bug (the template repeated a
-  phrase and was refused on 9 of 24 days); it was fixed and re-run.
-- The DeepSeek writer has been checked by hand on single days (every cited number traced; about $0.02 a day),
-  **not yet over all 24 days** — the same command with `--writer model` does that.
-- Usefulness cannot be proven offline. The real test is a pilot: engineers use it for daily alarm triage for a
-  month, and we measure time saved, how often they override the suggestion, and whether failing drives were
-  handled before they failed.
-- Known gaps: the checker catches known mistake types; a sentence can still pair a correct number with the
-  wrong signal name or direction (planned: a meaning check), and fault cases (API down, a day with 30+ alarms)
-  are tested in unit tests only.
+| | Finding | Evidence |
+|:--:|---|---|
+| ✅ | **Reproduced where the data carries the signal** — MB1 within 2 points of the paper | Whole-fleet backfill, [reports/monthly](reports/monthly/README.md) |
+| 🔍 | **Why other models fall short** — only failures whose NAND error counters move beforehand are predictable: 49% of failing MB1 drives vs 5–21% elsewhere (MC1: 5% of failing vs 4% of healthy) | [smart_visibility](reports/week2/figures/smart_visibility.png) |
+| ⏱️ | **SMART warns ~1 day ahead, not 30** — median lead time 1 day; 1.2% of MB1 failures caught ≥ 3 days ahead. MB1 is a strong *detector*, not a weeks-ahead predictor | [reports/week3](reports/week3/README.md) |
+| 🧩 | **Failure modes are vendor-specific** — bad-block bursts (MB1), power-loss protection faults (MA), accelerated wear (MC1); MC1's 2019 surge is mostly one early wear-out mode (81% of failures from May 2019) | SHAP clustering, [reports/week3](reports/week3/README.md) |
 
-## 7. How to run
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows  (macOS/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-# download data into data/raw/ (see data/README.md), then:
-python -m src.load          # stream zips -> data/interim/smart/model=*/yyyymmdd.parquet (resumable)
-python -m src.eda           # Week-1 EDA -> reports/eda/
-python -m src.train         # Week-2 reproduction -> reports/week2/
-python -m src.figures_week2
-python -m src.leadtime      # Week-3 innovation 1
-python -m src.explain       # Week-3 innovation 2
-python -m pytest -q         # tests on fake data (no download needed)
-python run.py --month 2019-11   # Week-4: score the fleet -> reports/monthly/2019-11/report.html
-python run.py --month 2019-04 --models MA1   # one drive model, an earlier month
-python -m src.drive_counts                   # after the Sep-Nov runs: unique drives vs drive-months
-python -m src.evidence_page                  # alarm evidence page -> reports/evidence/MB1_2019-11.html
-python -m src.collect --model MB1 --month 2019-11   # facts for the alarm report (skill: .claude/skills/alarm-report)
-python -m src.render_report reports/alarm_reports/MB1_2019-11   # check the draft, write report.html
-python -m src.daily --date 2019-11-14      # daily run: status every day, visual report only for new alarms
-python -m src.agent.run --date 2019-11-20      # agent may add to that report (needs the key named in configs/default.yaml -> agent)
-# add `--rules` to try it without a key; full guide and evaluation: src/agent/README.md
-python -m src.agent.eval_summary --writer template   # evaluation of the written report: 24 days, no key, no cost
-python -m src.experiments --model MC2        # optional: Week-2 precision experiments
-python -m src.experiment_window              # optional: paper's 3/7-day window statistics
-python -m src.experiment_rrf                 # optional: mean rank vs Reciprocal Rank Fusion
+<p align="center">
+  <img src="reports/week2/figures/smart_visibility.png" alt="Share of drives whose NAND error counters changed in the 30 days before failure: MB1 49%, MB2 21%, MA2 15%, MC2 7%, MC1 5%" width="49%" />
+  <img src="reports/week3/figures/leadtime_MB1.png" alt="MB1 lead time: first alarm a median of 1 day before failure; recall drops to about 1% with 2 or more days of warning" width="49%" />
+  <br />
+  <sub>Left: predictable failures leave a trace in NAND error counters — mostly on MB1. Right: on MB1 that trace appears the day before failure.</sub>
+</p>
+
+## Design process
+
+The implementation follows a failure-mode-first process: decide what must never happen, turn each known failure mode into a rule enforced by code, then verify each rule.
+
+### 1. Define invariants
+
+The system should:
+
+1. never use information from after the prediction day (time lock in training, scoring and the agent);
+2. report drive-level precision, recall and warning time — never accuracy;
+3. stay silent rather than flood engineers when a drive model gives no signal;
+4. publish a report every day, even when the model or the API fails;
+5. never show a number that was not computed by code from the data;
+6. say what the data shows, never a cause or a probability it cannot show.
+
+### 2. Convert failure modes into policy
+
+| Failure mode | Policy | Implementation |
+|---|---|---|
+| Future information leaks into training or scoring | Time-based splits, monthly retraining, 30-day purge gaps, rows after a failure dropped | `label.py`, `train.py`, time lock in `agent/context.py` |
+| 0.2% positives make accuracy meaningless | Drive-level first-alarm precision / recall, false alarms per month, lead time | `evaluate.py`, `leadtime.py` |
+| Vendors report SMART differently | One model per drive model; WEFR feature ranking per model | `feature_select.py` |
+| Sampled evaluation hides false alarms | Score the whole fleet (~400K drives) and check every alert against tickets | `run.py`, `score.py` |
+| The LLM types or misremembers a number | The model may only cite facts (`{e7.typical_high}`); code fills the value | `agent/summary.py` |
+| The LLM claims a cause, a probability or a decision | Checker refuses cause / probability / decision words and physical-part names | `agent/summary.py` |
+| The LLM ranks drives or repeats itself | Code picks each suggestion with a fixed rule; checker refuses ranking words and repeated phrases | `summary.suggest`, checker |
+| The model fails, times out or stays refused | A fixed template writes the lines; the report says so | `summary.run` fallback |
+
+### 3. Separate model policy from runtime mechanism
+
+The tree model scores drives. Code gathers every fact, picks each drive's suggestion (*check first*, *check today*, *watch*, *no action*) and fills in every number. The LLM writes one line per drive saying what sets it apart — the part fixed templates do worst.
+
+> **The tree model predicts, code decides, the LLM explains, a checker blocks mistakes.**
+
+Why not a free agent? An earlier planted-problem evaluation ([summary](reports/agent_eval/summary.md)) showed one model call after fixed lookups matched a well-designed template (82% vs 84%), while a free tool-choosing agent scored lower (68%) at twice the cost.
+
+### 4. Verify in layers
+
+- deterministic tests on fake data for labeling, features, time lock, the rule, the checker and the verifier (261 tests);
+- exact whole-fleet backfill of every alarm against failure tickets;
+- an independent verifier that recomputes every number in the report from the day's data;
+- planted typical model mistakes that the checker must refuse;
+- single-day traces of the real model, with every cited number traced by hand.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Z[Daily SMART zips<br/>273M rows, 2018-2019] --> P[Parquet per day and drive model]
+    P --> L[Labels: fails within 30 days<br/>rows after failure dropped]
+    L --> F[Features: raw, normalised,<br/>1/7/30-day changes]
+    F --> W[WEFR ranking: Pearson, Spearman,<br/>RF, XGBoost -> top 30]
+    W --> M[Random Forest per drive model<br/>retrained monthly, threshold from validation]
+    M --> S[Score every drive every day]
+    S --> R[Monthly report + CSV work list<br/>exact backfill against tickets]
+    S --> D[Daily alarms + visual evidence report]
+    D --> G[Code gathers facts<br/>and picks each suggestion]
+    G --> A[One LLM call writes one line per drive<br/>numbers only as citations]
+    A --> C{Checker}
+    C -->|refused, up to 3 drafts| A
+    C -->|accepted| O[Daily report: decision first,<br/>evidence below]
+    C -->|model fails or stays refused| T[Fixed template writes the lines]
+    T --> O
 ```
 
-## 8. Limitations
-- **Training-set construction uses full-period information**: rows, labels and features are time-separated,
-  but which drives count as "healthy", which history of a failed drive is kept (its last 120 days), and
-  which SMART columns are used were decided from the whole two years. The effect on results is not measured.
-- **No untouched test month**: the ALARM rule was tightened after seeing Nov 2019
-  ([disclosure](reports/monthly/README.md)), so 73% / 32% is not a fully clean holdout result.
-- **Drive-level SMART, not NAND test data**: these are field telemetry of whole SSDs; die / block /
-  wafer-level characterization data (what a NAND device team works with) is much richer.
-- **Anonymized vendors and drive models**: SMART attribute meanings differ by vendor, so failure-mode
-  names are interpretations.
-- **Labels are trouble tickets**, not physical failure analysis: a ticket can be triggered by the very
-  SMART event the model detects (see the 1-day lead time).
-- **Sampling**: training uses all failed drives + 6,000 healthy drives per model (another 6,000 held out
-  for validation); thresholds are therefore set on noisy estimates. The monthly run scores the whole fleet,
-  which showed sampled precision is optimistic (MB1 81.5% sampled vs 73% exact).
-- **Coverage**: high-precision alerts work only for MB1; for other models SMART rarely shows the failure
-  coming, and the system correctly raises few or no alerts.
+## Features
 
-## 9. Deliverables
-- [Project plan](reports/project_plan.md) — problem, approach, timeline, risks (and what happened).
-- [Technical readout](reports/readout.md) — write-up, recommendations, **CV bullet** and **2-minute interview story**.
-- Slides — 6-slide deck (cover + 5) built from the readout; export it to `reports/readout_slides.pptx`.
-- [Example monthly report](reports/monthly/2019-11/report.html) — output of `python run.py --month 2019-11`.
+| | Capability | What it demonstrates |
+|:--:|---|---|
+| 📦 | **Large-data pipeline** | 8.7 GB of zips streamed to Parquet on a 16 GB laptop; resumable |
+| 🧮 | **Reproduction** | WEFR feature ranking, RF / XGBoost / LightGBM, the paper's time-based protocol |
+| ⏱️ | **Lead-time analysis** | Precision / recall against days of warning — how early the alarm can be trusted |
+| 🧩 | **Failure-mode discovery** | k-means on SHAP vectors of failed drives, per drive model |
+| ⚙️ | **One-command automation** | `python run.py --month 2019-11`: train, score ~400K drives in ~5 min, explain, backfill, report |
+| 📰 | **Daily visual report** | Each alarmed drive against similar-age drives and its own history |
+| 🤖 | **Guarded report agent** | Code decides, LLM explains, checker blocks mistakes, template fallback |
+| 📏 | **Evaluation** | Independent number verifier, planted mistakes, exact backfill, 261 tests |
 
-## 10. Repo layout
-See [CLAUDE.md](CLAUDE.md#repo-layout).
+## Quick start
 
-## 11. References
-See [CLAUDE.md](CLAUDE.md#references).
+Requirements: Python 3.12; for the real data about 17 GB of disk (8.7 GB of downloads + 8.2 GB converted).
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate              # Windows  (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+python -m pytest -q                 # 261 tests on fake data: no download needed
+```
+
+Download the data into `data/raw/` (free Tianchi account; see [data/README.md](data/README.md)), then:
+
+```bash
+python -m src.load                  # stream zips -> data/interim/smart/model=*/yyyymmdd.parquet (resumable)
+python -m src.eda                   # data description -> reports/eda/
+python -m src.train                 # reproduction -> reports/week2/
+python -m src.leadtime              # lead-time analysis -> reports/week3/
+python -m src.explain               # SHAP failure modes -> reports/week3/
+python run.py --month 2019-11       # whole fleet -> reports/monthly/2019-11/report.html
+python -m src.daily --date 2019-11-14   # daily status and visual report for new alarms
+```
+
+The report agent needs a DeepSeek key in the environment variable named in [configs/default.yaml](configs/default.yaml) (`agent.key_env`); never put the key in a file.
+
+```bash
+python -m src.agent.run --date 2019-11-20            # the agent writes that day's report
+python -m src.agent.run --date 2019-11-20 --rules    # the same without a key (fixed template)
+python -m src.agent.eval_summary --writer template   # evaluation over all report days, no key, no cost
+python -m src.agent.eval_summary --writer model      # the same with the LLM (cost capped, default $1)
+```
+
+More commands (experiments, evidence pages, alarm reports): [src/agent/README.md](src/agent/README.md) and the week READMEs under [reports](reports).
+
+## Evaluation evidence
+
+| Layer | Current evidence | Boundary |
+|---|---|---|
+| Reproduction | MB1 73% / 32% vs paper 75% / 34%, exact whole-fleet backfill | Alarm rule tightened after seeing Nov 2019, so not a fully clean holdout |
+| Lead time | Median 1 day; 1.2% of MB1 failures caught ≥ 3 days ahead | Labels are trouble tickets, which may be triggered by the very SMART event detected |
+| Failure modes | 4 modes in MC1, one early wear-out mode behind 81% of failures from May 2019 | Vendors are anonymised; mode names are interpretations |
+| Report numbers | 24 / 24 November report days published; 236 numbers recomputed independently, **0 wrong**, 0 typed by the writer | Fixed-template writer; 7 rate-change dates have no independent recipe |
+| Safety net | **414 / 414** planted model mistakes (20 kinds) refused by the checker | Known mistake types only |
+| LLM writer | Single-day runs: every cited number traced by hand; about $0.02 a day | Not yet run over all 24 days (`--writer model`) |
+| Usefulness | Not measured | Needs a pilot: engineers use it for daily triage for a month; measure time saved, overrides, failures handled in time |
+| Regression | 261 tests on fake data, no network | — |
+
+Full tables: [agent evaluation](reports/agent_eval/summary/results.md), [reproduction](reports/week2/README.md), [monthly backfill](reports/monthly/README.md).
+
+## Project structure
+
+```text
+run.py                         One-command monthly pipeline (train, score, explain, backfill, report)
+configs/default.yaml           All settings: label window, features, thresholds, agent budget and rule
+src/
+  load.py                      Stream the daily zips to Parquet
+  eda.py                       Data description
+  label.py, clean.py           30-day label, leakage removal, cleaning
+  features.py                  1/7/30-day changes, rolling features
+  feature_select.py            WEFR rank aggregation
+  train.py, evaluate.py        Models, time-based split, drive-level metrics
+  leadtime.py, explain.py      Lead-time analysis, SHAP failure modes
+  score.py, report.py          Fleet scoring and the monthly report
+  daily.py, visual_report.*    Daily status and the visual report
+  agent/
+    context.py, tools.py       Time-locked facts for one day; the lookups
+    summary.py                 Suggestion rule, writer prompt, checker, template, fallback
+    verify.py                  Independent number verifier
+    eval_summary.py            Evaluation over all report days, planted mistakes
+tests/                         Deterministic tests on fake data
+reports/                       Results, figures, readout, interview guide, sample reports
+```
+
+## Deliverables
+
+- [Project plan](reports/project_plan.md) — problem, approach, timeline, risks.
+- [Technical readout](reports/readout.md) — write-up, recommendations, CV bullet, 2-minute interview story.
+- [Explanation for engineers](reports/explain_to_engineers.md) — the method in plain words.
+- [Example monthly report](reports/monthly/2019-11/report.html) and [example daily report](reports/final_sample/MB1_2019-11-13_daily_report.html).
+
+## Data and license
+
+Data: Alibaba SSD SMART logs (Tianchi dataset 95044, DSN'21), licence CC BY-NC-SA. No data, trained models or API keys are in this repository; [data/README.md](data/README.md) explains the download. References: [CLAUDE.md](CLAUDE.md#references).
+
+## Current scope
+
+This repository is a portfolio prototype. It shows a leak-free failure prediction pipeline, honest evaluation, and a guarded report agent. Its limits:
+
+- **Field telemetry, not NAND test data** — whole-SSD SMART logs; die / block / wafer characterisation data is far richer.
+- **Training-set construction uses full-period information** — rows and labels are time-separated, but which drives count as healthy, which history of a failed drive is kept and which SMART columns are used were decided from the whole two years; the effect is not measured.
+- **High-precision alarms work for MB1 only** — on other drive models SMART rarely shows the failure coming, and the system correctly raises few or no alarms.
+- **A one-day warning** — useful for draining a drive, not for planned replacement weeks ahead.
+- **The report agent is verified, not validated** — its numbers and claims are checked; whether it saves engineers time needs a pilot with real users.
